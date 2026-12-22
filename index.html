@@ -3,12 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advait Kulkarni - Portfolio</title>
+    <title>Advait Kulkarni | Data Analyst</title>
+    <meta name="description" content="Advait Kulkarni is a Boston-based Data Analyst with 5+ years building Power BI dashboards, Python and SQL pipelines, and ML automation. M.S. Information Systems, Northeastern University.">
+    <link rel="canonical" href="https://advkulkarni7.github.io/">
+    <meta name="theme-color" content="#1A1A1A">
+
+    <!-- Tab and home-screen icons -->
+    <link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Link previews (LinkedIn, Slack, iMessage, X, ...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://advkulkarni7.github.io/">
+    <meta property="og:title" content="Advait Kulkarni | Data Analyst">
+    <meta property="og:description" content="Data Analyst with 5+ years building Power BI dashboards, Python and SQL pipelines, and ML automation. Boston, MA.">
+    <meta property="og:image" content="https://advkulkarni7.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Advait Kulkarni, Data Analyst: Power BI, SQL, Python, ETL">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code:wght@400;600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #FFFFFF;
-            --secondary: #808080;
+            --secondary: #808080; /* borders and lines */
+            --muted: #9E9E9E;     /* grey text: 6.5:1 contrast on the dark background */
             --accent: #000000;
             --dark: #1A1A1A;
             --light-gray: #F5F5F5;
@@ -58,7 +81,7 @@
         }
 
         .nav-links a {
-            color: var(--secondary);
+            color: var(--muted);
             text-decoration: none;
             font-weight: 600;
             font-size: 0.95rem;
@@ -112,7 +135,7 @@
 
         .mobile-nav a {
             display: block;
-            color: var(--secondary);
+            color: var(--muted);
             text-decoration: none;
             padding: 0.75rem 2rem;
             font-weight: 600;
@@ -130,7 +153,12 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 2rem;
+            padding: 6rem 2rem 2rem; /* top padding clears the fixed nav bar */
+        }
+
+        /* Keep section headings clear of the fixed nav when jumping via the menu */
+        section {
+            scroll-margin-top: 4.5rem;
         }
 
         .hero-split-layout {
@@ -194,14 +222,14 @@
 
         .value-proposition-condensed {
             font-size: 1.2rem;
-            color: var(--secondary);
+            color: var(--muted);
             line-height: 1.6;
             margin-bottom: 1rem;
         }
 
         .technical-details {
             font-size: 1rem;
-            color: var(--secondary);
+            color: var(--muted);
             line-height: 1.6;
             margin-bottom: 2rem;
             opacity: 0.9;
@@ -231,7 +259,7 @@
 
         .hero-subtitle {
             font-family: 'Fira Code', monospace;
-            color: var(--secondary);
+            color: var(--muted);
             font-size: 1.1rem;
             margin-bottom: 1rem;
             font-weight: 400;
@@ -253,7 +281,7 @@
 
         .hero-description {
             font-size: 1.2rem;
-            color: var(--secondary);
+            color: var(--muted);
             margin-bottom: 2.5rem;
             max-width: 600px;
             margin-left: auto;
@@ -271,7 +299,7 @@
         .hero-credibility {
             font-family: 'Fira Code', monospace;
             font-size: 0.95rem;
-            color: var(--secondary);
+            color: var(--muted);
             text-align: center;
             margin-bottom: 2rem;
             font-weight: 500;
@@ -302,7 +330,7 @@
         }
 
         .story-content p {
-            color: var(--secondary);
+            color: var(--muted);
             font-size: 1rem;
             line-height: 1.7;
             margin-bottom: 1.2rem;
@@ -357,6 +385,23 @@
 
         .category-icon {
             font-size: 1.3rem;
+        }
+
+        /* Line icons (inline SVG, sized by the surrounding font-size) */
+        .icon {
+            width: 1em;
+            height: 1em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.75;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .category-icon, .work-icon, .edu-icon, .project-icon {
+            display: inline-flex;
+            color: var(--primary);
         }
 
         .category-title-inline {
@@ -477,7 +522,7 @@
 
         .section-subtitle {
             font-family: 'Fira Code', monospace;
-            color: var(--secondary);
+            color: var(--muted);
             font-size: 0.9rem;
             margin-bottom: 0.5rem;
             text-transform: uppercase;
@@ -492,7 +537,7 @@
         }
 
         .section-description {
-            color: var(--secondary);
+            color: var(--muted);
             font-size: 1.1rem;
             max-width: 600px;
             margin: 0 auto;
@@ -623,7 +668,7 @@
         .item-date {
             font-family: 'Fira Code', monospace;
             font-size: 0.8rem;
-            color: var(--secondary);
+            color: var(--muted);
             margin-bottom: 0.5rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -639,14 +684,14 @@
         }
 
         .item-company {
-            color: var(--secondary);
+            color: var(--muted);
             font-size: 0.95rem;
             font-weight: 600;
             margin-bottom: 1rem;
         }
 
         .item-description {
-            color: var(--secondary);
+            color: var(--muted);
             font-size: 0.9rem;
             line-height: 1.5;
         }
@@ -822,7 +867,7 @@
         }
 
         .project-description {
-            color: var(--secondary);
+            color: var(--muted);
             margin-bottom: 1.5rem;
             line-height: 1.6;
         }
@@ -859,7 +904,7 @@
         }
 
         .project-link:hover {
-            color: var(--secondary);
+            color: var(--muted);
         }
 
         /* Contact Section */
@@ -917,7 +962,7 @@
 
         .form-group input::placeholder,
         .form-group textarea::placeholder {
-            color: var(--secondary);
+            color: var(--muted);
             font-style: italic;
         }
 
@@ -936,7 +981,7 @@
         .form-note {
             display: block;
             margin-top: 0.5rem;
-            color: var(--secondary);
+            color: var(--muted);
             font-size: 0.8rem;
             font-style: italic;
         }
@@ -966,7 +1011,7 @@
         }
 
         .alt-contact-text {
-            color: var(--secondary);
+            color: var(--muted);
             font-size: 0.9rem;
             margin-bottom: 1rem;
             font-style: italic;
@@ -987,7 +1032,9 @@
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 6px;
             transition: all 0.3s ease;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .alt-contact-link:hover {
@@ -1085,6 +1132,16 @@
                 font-size: 0.85rem;
                 padding: 0 1rem;
             }
+
+            /* One fact per line on phones instead of wrapping mid-phrase */
+            .cred-item {
+                display: block;
+            }
+
+            .cred-sep,
+            .hero-credibility br {
+                display: none;
+            }
             
             .value-proposition {
                 font-size: 1.2rem;
@@ -1126,6 +1183,32 @@
                 padding: 0.6rem 1.5rem;
             }
         }
+
+        /* Contact form result message */
+        .form-status {
+            margin-top: 1rem;
+            min-height: 1.5em;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .form-status.error {
+            color: #FF8A80;
+        }
+
+        .form-status a {
+            color: inherit;
+        }
+
+        /* Visitors who ask their device for less motion get no animations */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1138,7 +1221,7 @@
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
             <div class="mobile-nav" id="mobileNav">
                 <a href="#home">Home</a>
                 <a href="#experience">Career & Education</a>
@@ -1148,6 +1231,7 @@
         </div>
     </nav>
 
+    <main>
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-split-layout">
@@ -1176,8 +1260,8 @@
                 
                 <!-- Credibility Line -->
                 <p class="hero-credibility">
-                    Data Analyst at Acnovate • Boston, MA (open to relocation)<br>
-                    M.S. Information Systems, Northeastern University • 5+ years in data analytics
+                    <span class="cred-item">Data Analyst at Acnovate</span><span class="cred-sep"> • </span><span class="cred-item">Boston, MA (open to relocation)</span><br>
+                    <span class="cred-item">M.S. Information Systems, Northeastern University</span><span class="cred-sep"> • </span><span class="cred-item">5+ years in data analytics</span>
                 </p>
                 
                 <div class="hero-content-summary">
@@ -1202,7 +1286,7 @@
         <div class="about-content">
                 <!-- My Story -->
                 <div class="story-section">
-                    <h3 class="story-title">My Story:</h3>
+                    <h2 class="story-title">My Story:</h2>
                     <div class="story-content">
                         <p>At <strong>Acnovate</strong>, where I interned in 2025 and returned as a Data Analyst in 2026, I build the Power BI dashboards directors use to track pipeline, revenue and delivery, and the automated pipelines behind them—replacing manual data pulls and spreadsheets with clean, reliable data running in the background. That's the kind of work I enjoy most: building maintainable analytics pipelines that remove repetitive manual effort.</p>
                         
@@ -1216,14 +1300,14 @@
                 
                 <!-- Enhanced Tech Stack - Horizontal Layout -->
                 <div class="enhanced-tech-section">
-                    <h3 class="tech-section-title">Technical Expertise:</h3>
+                    <h2 class="tech-section-title">Technical Expertise:</h2>
                     
                     <div class="tech-categories-horizontal">
                         
                         <div class="tech-category-row">
                             <div class="category-header-inline">
-                                <span class="category-icon">📊</span>
-                                <h4 class="category-title-inline">Data Analytics & BI</h4>
+                                <span class="category-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg></span>
+                                <h3 class="category-title-inline">Data Analytics & BI</h3>
                             </div>
                             <div class="tech-skills-grid">
                                 <span class="tech-skill-chip highlight">Power BI</span>
@@ -1241,8 +1325,8 @@
 
                         <div class="tech-category-row">
                             <div class="category-header-inline">
-                                <span class="category-icon">💻</span>
-                                <h4 class="category-title-inline">Programming & Development</h4>
+                                <span class="category-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                                <h3 class="category-title-inline">Programming & Development</h3>
                             </div>
                             <div class="tech-skills-grid">
                                 <span class="tech-skill-chip highlight">Python</span>
@@ -1260,8 +1344,8 @@
 
                         <div class="tech-category-row">
                             <div class="category-header-inline">
-                                <span class="category-icon">🤖</span>
-                                <h4 class="category-title-inline">AI/ML & Automation</h4>
+                                <span class="category-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+                                <h3 class="category-title-inline">AI/ML & Automation</h3>
                             </div>
                             <div class="tech-skills-grid">
                                 <span class="tech-skill-chip highlight">Machine Learning</span>
@@ -1277,8 +1361,8 @@
 
                         <div class="tech-category-row">
                             <div class="category-header-inline">
-                                <span class="category-icon">📈</span>
-                                <h4 class="category-title-inline">Analytics & Business Intelligence</h4>
+                                <span class="category-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+                                <h3 class="category-title-inline">Analytics & Business Intelligence</h3>
                             </div>
                             <div class="tech-skills-grid">
                                 <span class="tech-skill-chip highlight">A/B Testing</span>
@@ -1315,7 +1399,7 @@
                     <!-- Left side - Work Experience -->
                     <div class="work-side">
                         <div class="work-header">
-                            <span class="work-icon">💼</span>
+                            <span class="work-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
                             <span class="section-label">Work Experience</span>
                         </div>
 
@@ -1384,7 +1468,7 @@
                     <!-- Right side - Education -->
                     <div class="edu-side">
                         <div class="edu-header">
-                            <span class="edu-icon">🎓</span>
+                            <span class="edu-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></span>
                             <span class="section-label">Education</span>
                         </div>
 
@@ -1438,7 +1522,7 @@
                 <div class="category-grid">
                     <div class="project-card">
                         <div class="project-header">
-                            <span class="project-icon">🎙️</span>
+                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></span>
                             <h4 class="project-title">AI Voice Assistant</h4>
                         </div>
                         <p class="project-description">
@@ -1450,12 +1534,12 @@
                             <span class="tech-tag">Speech API</span>
                             <span class="tech-tag">Visualization</span>
                         </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--secondary);">View Code → (Coming Soon)</a>
+                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
                     </div>
 
                     <div class="project-card">
                         <div class="project-header">
-                            <span class="project-icon">🤖</span>
+                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
                             <h4 class="project-title">Generative AI Assistant</h4>
                         </div>
                         <p class="project-description">
@@ -1467,12 +1551,12 @@
                             <span class="tech-tag">Deep Learning</span>
                             <span class="tech-tag">Plotly</span>
                         </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--secondary);">View Code → (Coming Soon)</a>
+                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
                     </div>
 
                     <div class="project-card">
                         <div class="project-header">
-                            <span class="project-icon">🔤</span>
+                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
                             <h4 class="project-title">Font Classification CNN</h4>
                         </div>
                         <p class="project-description">
@@ -1484,7 +1568,7 @@
                             <span class="tech-tag">Computer Vision</span>
                             <span class="tech-tag">Matplotlib</span>
                         </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--secondary);">View Code → (Coming Soon)</a>
+                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
                     </div>
                 </div>
             </div>
@@ -1495,7 +1579,7 @@
                 <div class="category-grid">
                     <div class="project-card">
                         <div class="project-header">
-                            <span class="project-icon">🏢</span>
+                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>
                             <h4 class="project-title">NYC Property Price Predictor</h4>
                         </div>
                         <p class="project-description">
@@ -1507,12 +1591,12 @@
                             <span class="tech-tag">XGBoost</span>
                             <span class="tech-tag">Tableau</span>
                         </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--secondary);">View Code → (Coming Soon)</a>
+                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
                     </div>
 
                     <div class="project-card">
                         <div class="project-header">
-                            <span class="project-icon">📊</span>
+                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span>
                             <h4 class="project-title">Collision Analytics Dashboard</h4>
                         </div>
                         <p class="project-description">
@@ -1524,12 +1608,12 @@
                             <span class="tech-tag">Power BI</span>
                             <span class="tech-tag">SQL</span>
                         </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--secondary);">View Code → (Coming Soon)</a>
+                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
                     </div>
 
                     <div class="project-card">
                         <div class="project-header">
-                            <span class="project-icon">⚕️</span>
+                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
                             <h4 class="project-title">CKD Early Detection</h4>
                         </div>
                         <p class="project-description">
@@ -1541,7 +1625,7 @@
                             <span class="tech-tag">ML</span>
                             <span class="tech-tag">Seaborn</span>
                         </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--secondary);">View Code → (Coming Soon)</a>
+                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
                     </div>
                 </div>
             </div>
@@ -1560,6 +1644,8 @@
         
         <div class="contact-form-container">
             <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                <!-- Spam trap: hidden from people, bots fill it in and Formspree drops the message -->
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
                 <div class="form-group">
                     <label for="name">Name<span class="required">*</span></label>
                     <input 
@@ -1580,7 +1666,7 @@
                         placeholder="Where can I reach you back?" 
                         required
                     >
-                    <small class="form-note">Temporary emails are also accepted, unless you wish to hear back 😊</small>
+                    <small class="form-note">I'll reply to this address.</small>
                 </div>
 
                 <div class="form-group">
@@ -1602,6 +1688,7 @@
                         Reset
                     </button>
                 </div>
+                <p class="form-status" role="status" aria-live="polite"></p>
             </form>
 
             <!-- Alternative Contact Methods -->
@@ -1609,18 +1696,20 @@
                 <p class="alt-contact-text">Or reach me directly:</p>
                 <div class="alt-contact-links">
                     <a href="mailto:kulkarni.adva@gmail.com" class="alt-contact-link">
-                        📧 kulkarni.adva@gmail.com
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> kulkarni.adva@gmail.com
                     </a>
                     <a href="tel:+18573969210" class="alt-contact-link">
-                        📱 +1 857-396-9210
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +1 857-396-9210
                     </a>
                     <a href="https://www.linkedin.com/in/advait-kulkarni--7--/" target="_blank" class="alt-contact-link">
-                        💼 LinkedIn Profile
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn Profile
                     </a>
                 </div>
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- Footer -->
     <footer>
@@ -1634,19 +1723,24 @@
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mobileNav = document.getElementById('mobileNav');
 
+        function setMenuOpen(open) {
+            mobileNav.classList.toggle('active', open);
+            mobileMenuBtn.textContent = open ? '✕' : '☰';
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        }
+
         mobileMenuBtn.addEventListener('click', () => {
-            mobileNav.classList.toggle('active');
-            mobileMenuBtn.textContent = mobileNav.classList.contains('active') ? '✕' : '☰';
+            setMenuOpen(!mobileNav.classList.contains('active'));
         });
 
         // Close mobile menu when clicking on a link
-        const mobileLinks = mobileNav.querySelectorAll('a');
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileNav.classList.remove('active');
-                mobileMenuBtn.textContent = '☰';
-            });
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setMenuOpen(false));
         });
+
+        // Respect the visitor's "reduce motion" setting
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // Navbar scroll effect
         window.addEventListener('scroll', () => {
@@ -1664,7 +1758,7 @@
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
+                    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
                 }
             });
         });
@@ -1684,13 +1778,15 @@
             });
         }, observerOptions);
 
-        // Observe cards for animations
-        document.querySelectorAll('.project-card, .work-item, .edu-item, .contact-item').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(card);
-        });
+        // Observe cards for animations (skipped when the visitor prefers reduced motion)
+        if (!reduceMotion) {
+            document.querySelectorAll('.project-card, .work-item, .edu-item, .contact-item').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        }
 
         // Line each degree up with the job from the same period (two-column layout only).
         // Uses offsetTop, which ignores the scroll-in animation's transforms.
@@ -1721,14 +1817,10 @@
             // Clear existing dots
             divider.querySelectorAll('.connection-dot').forEach(d => d.remove());
 
-            const dividerRect = divider.getBoundingClientRect();
-            const allItems = Array.from(document.querySelectorAll('.work-item, .edu-item')); // Include ALL items
-
-            // Create dots for ALL items that have connector lines
-            allItems.forEach(item => {
-                const itemRect = item.getBoundingClientRect();
-                const connectorY = itemRect.top + (itemRect.height / 2); // Middle of the card
-                const dotTop = connectorY - dividerRect.top;
+            // One dot per card, level with its connector line (the middle of the card).
+            // offsetTop ignores the scroll-in animation, so the dots never need recalculating on scroll.
+            document.querySelectorAll('.work-item, .edu-item').forEach(item => {
+                const dotTop = item.offsetTop + item.offsetHeight / 2 - divider.offsetTop;
 
                 const dot = document.createElement('div');
                 dot.className = 'connection-dot';
@@ -1746,18 +1838,49 @@
         });
 
         window.addEventListener('resize', renderTimelineDots);
-        window.addEventListener('scroll', renderTimelineDots, { passive: true });
 
-        // Contact form handling
-        function handleFormSubmit(event) {
+        // Contact form: sends through Formspree (https://formspree.io) once FORMSPREE_ID is set.
+        // Until then, or if sending fails, it falls back to the visitor's email app / direct email.
+        const FORMSPREE_ID = ''; // the part after /f/ in your form's endpoint, e.g. 'xyzabcd'
+
+        async function handleFormSubmit(event) {
             event.preventDefault();
-            
-            const formData = new FormData(event.target);
-            const name = formData.get('name');
-            const email = formData.get('email');
-            const message = formData.get('message');
-            
-            // Create email content
+            const form = event.target;
+            const formData = new FormData(form);
+            const status = form.querySelector('.form-status');
+            const submitBtn = form.querySelector('.form-submit');
+            const originalText = submitBtn.textContent;
+            status.className = 'form-status';
+
+            if (!FORMSPREE_ID) {
+                openEmailApp(formData.get('name'), formData.get('email'), formData.get('message'));
+                status.textContent = 'Opening your email app…';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending…';
+            status.textContent = '';
+            formData.append('_subject', `Portfolio message from ${formData.get('name')}`);
+            try {
+                const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { Accept: 'application/json' }
+                });
+                if (!response.ok) throw new Error(`Formspree returned ${response.status}`);
+                form.reset();
+                status.textContent = 'Thanks, your message was sent!';
+            } catch (err) {
+                status.classList.add('error');
+                status.innerHTML = 'Sorry, that didn\'t go through. Please email me at <a href="mailto:kulkarni.adva@gmail.com">kulkarni.adva@gmail.com</a>.';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        }
+
+        function openEmailApp(name, email, message) {
             const subject = `Portfolio Contact from ${name}`;
             const body = `Hi Advait,
 
@@ -1770,20 +1893,7 @@ ${email}
 ---
 Sent from your portfolio contact form`;
 
-            // Open user's email client
-            const mailtoLink = `mailto:kulkarni.adva@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            window.location.href = mailtoLink;
-            
-            // Show success message
-            const submitBtn = event.target.querySelector('.form-submit');
-            const originalText = submitBtn.textContent;
-            submitBtn.textContent = "✓ Opening Email...";
-            submitBtn.disabled = true;
-            
-            setTimeout(() => {
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-            }, 3000);
+            window.location.href = `mailto:kulkarni.adva@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         }
     </script>
 </body>
