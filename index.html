@@ -812,6 +812,131 @@
             margin-bottom: 4rem;
         }
 
+        /* Featured project: one wide card above the categories; the screenshot full width on top,
+           then the intro and links on the left and the results on the right (stacked on phones) */
+        .featured-project {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--secondary);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+        }
+
+        .featured-shot {
+            display: block;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .featured-shot:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .featured-shot img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .featured-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+        }
+
+        .featured-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .featured-body {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            grid-template-areas:
+                "head points"
+                "meta points";
+            column-gap: 3rem;
+            row-gap: 1.5rem;
+            align-items: start;
+        }
+
+        .featured-head { grid-area: head; }
+        .featured-meta { grid-area: meta; }
+
+        .featured-head .project-description {
+            margin-bottom: 0;
+        }
+
+        .featured-points {
+            grid-area: points;
+            list-style: none;
+        }
+
+        .featured-points li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .featured-points li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .featured-points strong {
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .featured-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .featured-links .btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 900px) {
+            .featured-project {
+                padding: 1.5rem;
+            }
+
+            .featured-shot {
+                margin-bottom: 1.5rem;
+            }
+
+            .featured-body {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "head"
+                    "points"
+                    "meta";
+            }
+        }
+
         .category-title {
             font-size: 1.8rem;
             font-weight: 700;
@@ -1516,6 +1641,43 @@
         </div>
 
         <div class="projects-container">
+            <!-- Featured project: live app with public code -->
+            <article class="featured-project">
+                <a class="featured-shot" href="https://fplanalyticsai.streamlit.app/?team_id=5558831" target="_blank" rel="noopener">
+                    <img src="./fpl-analytics.jpg" width="1200" height="590" loading="lazy"
+                         alt="FPL Analytics home page: this week's recommended transfer, captain and chip plan above the team's lineup">
+                </a>
+                <div class="featured-body">
+                    <div class="featured-head">
+                        <p class="featured-label">Featured · Live app</p>
+                        <h3 class="featured-title">FPL Analytics</h3>
+                        <p class="project-description">
+                            A Fantasy Premier League decision tool that recommends transfers, captain and chip timing for any team, every gameweek.
+                        </p>
+                    </div>
+                    <ul class="featured-points">
+                        <li>Projects every Premier League player's points by position, from match history, fixture difficulty and betting odds</li>
+                        <li>An optimizer (PuLP/HiGHS) plans transfers and chips over the next 6 gameweeks</li>
+                        <li>A walk-forward backtest on 9,950 player-matches caught a feature bug; fixing it raised winning transfer picks from <strong>55% to 82%</strong></li>
+                        <li>Hourly automated data pipeline on GitHub Actions, with 69 test files run on every push</li>
+                    </ul>
+                    <div class="featured-meta">
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">XGBoost</span>
+                            <span class="tech-tag">PuLP</span>
+                            <span class="tech-tag">pandas</span>
+                            <span class="tech-tag">Streamlit</span>
+                            <span class="tech-tag">GitHub Actions</span>
+                        </div>
+                        <div class="featured-links">
+                            <a class="btn btn-primary" href="https://fplanalyticsai.streamlit.app/?team_id=5558831" target="_blank" rel="noopener">Live app ↗</a>
+                            <a class="btn btn-outline" href="https://github.com/advkulkarni7/fpl_predictor" target="_blank" rel="noopener">View code ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
             <!-- AI/ML with Visualization Category -->
             <div class="project-category">
                 <h3 class="category-title">AI/ML with Visualization</h3>
