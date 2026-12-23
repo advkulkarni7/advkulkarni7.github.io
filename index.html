@@ -849,6 +849,10 @@
             font-style: italic;
         }
 
+        .featured-shot picture {
+            display: block;
+        }
+
         .featured-shot img {
             display: block;
             width: 100%;
@@ -1692,8 +1696,12 @@
             <!-- Featured project: SBA credit risk (Power BI case study) -->
             <article class="featured-project">
                 <div class="featured-shot">
-                    <img src="./sba-credit-risk.jpg" width="1200" height="675"
-                         alt="Power BI executive overview: early charge-off rates by sector, charged-off dollars by sector, cohort trend and loan programs">
+                    <!-- Animated tour of the report's pages; a still of the overview for visitors who turn off motion -->
+                    <picture>
+                        <source srcset="./sba-credit-risk.jpg" media="(prefers-reduced-motion: reduce)">
+                        <img src="./sba-dashboard-walkthrough.gif" width="1024" height="576"
+                             alt="Animated walkthrough of the Power BI report's ten pages: home, overview, credit risk, loan mix, geography, explore, risk model, forecast, what-if and methodology">
+                    </picture>
                 </div>
                 <div class="featured-body">
                     <div class="featured-head">
