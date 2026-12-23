@@ -837,6 +837,18 @@
             border-color: var(--primary);
         }
 
+        /* A screenshot with no link behind it doesn't lift on hover */
+        div.featured-shot:hover {
+            transform: none;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .featured-note {
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
         .featured-shot img {
             display: block;
             width: 100%;
@@ -1679,10 +1691,10 @@
 
             <!-- Featured project: SBA credit risk (Power BI case study) -->
             <article class="featured-project">
-                <a class="featured-shot" href="https://github.com/advkulkarni7/sba-credit-risk-analysis" target="_blank" rel="noopener">
+                <div class="featured-shot">
                     <img src="./sba-credit-risk.jpg" width="1200" height="675"
                          alt="Power BI executive overview: early charge-off rates by sector, charged-off dollars by sector, cohort trend and loan programs">
-                </a>
+                </div>
                 <div class="featured-body">
                     <div class="featured-head">
                         <p class="featured-label">Featured · Power BI case study</p>
@@ -1706,9 +1718,7 @@
                             <span class="tech-tag">Excel</span>
                             <span class="tech-tag">Statistics</span>
                         </div>
-                        <div class="featured-links">
-                            <a class="btn btn-primary" href="https://github.com/advkulkarni7/sba-credit-risk-analysis" target="_blank" rel="noopener">View project ↗</a>
-                        </div>
+                        <p class="featured-note">Code and Power BI file available on request.</p>
                     </div>
                 </div>
             </article>
