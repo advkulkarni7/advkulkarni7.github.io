@@ -812,144 +812,14 @@
             margin-bottom: 4rem;
         }
 
-        /* Featured project: one wide card above the categories; the screenshot full width on top,
-           then the intro and links on the left and the results on the right (stacked on phones) */
-        .featured-project {
-            background: rgba(255, 255, 255, 0.03);
-            border: 2px solid var(--secondary);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 4rem;
-            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+        /* Recent projects: two cards per row, one on phones */
+        .category-grid.two-up {
+            grid-template-columns: repeat(2, 1fr);
         }
 
-        .featured-shot {
-            display: block;
-            margin-bottom: 2rem;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .featured-shot:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary);
-        }
-
-        /* A screenshot with no link behind it doesn't lift on hover */
-        div.featured-shot:hover {
-            transform: none;
-            border-color: rgba(255, 255, 255, 0.15);
-        }
-
-        .featured-note {
-            color: var(--muted);
-            font-size: 0.85rem;
-            font-style: italic;
-        }
-
-        .featured-shot picture {
-            display: block;
-        }
-
-        .featured-shot img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .featured-label {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.8rem;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.4rem;
-        }
-
-        .featured-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            line-height: 1.2;
-            margin-bottom: 0.75rem;
-        }
-
-        .featured-body {
-            display: grid;
-            grid-template-columns: 1fr 1.25fr;
-            grid-template-areas:
-                "head points"
-                "meta points";
-            column-gap: 3rem;
-            row-gap: 1.5rem;
-            align-items: start;
-        }
-
-        .featured-head { grid-area: head; }
-        .featured-meta { grid-area: meta; }
-
-        .featured-head .project-description {
-            margin-bottom: 0;
-        }
-
-        .featured-points {
-            grid-area: points;
-            list-style: none;
-        }
-
-        .featured-points li {
-            position: relative;
-            padding-left: 1.2rem;
-            margin-bottom: 0.6rem;
-            color: var(--muted);
-            font-size: 0.92rem;
-            line-height: 1.5;
-        }
-
-        .featured-points li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        .featured-points strong {
-            color: var(--primary);
-            white-space: nowrap;
-        }
-
-        .featured-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .featured-links .btn {
-            padding: 0.75rem 1.5rem;
-            font-size: 0.85rem;
-        }
-
-        @media (max-width: 900px) {
-            .featured-project {
-                padding: 1.5rem;
-            }
-
-            .featured-shot {
-                margin-bottom: 1.5rem;
-            }
-
-            .featured-body {
+        @media (max-width: 768px) {
+            .category-grid.two-up {
                 grid-template-columns: 1fr;
-                grid-template-areas:
-                    "head"
-                    "points"
-                    "meta";
             }
         }
 
@@ -1657,145 +1527,79 @@
         </div>
 
         <div class="projects-container">
-            <!-- Featured project: live app -->
-            <article class="featured-project">
-                <a class="featured-shot" href="https://fplanalytics.streamlit.app/?team_id=5558831" target="_blank" rel="noopener">
-                    <img src="./fpl-analytics.jpg" width="1200" height="590"
-                         alt="FPL Analytics home page: this week's recommended transfer, captain and chip plan above the team's lineup">
-                </a>
-                <div class="featured-body">
-                    <div class="featured-head">
-                        <p class="featured-label">Featured · Live app</p>
-                        <h3 class="featured-title">FPL Analytics</h3>
+            <!-- Recent projects: two cards per row (one on phones) -->
+            <div class="project-category">
+                <h3 class="category-title">Recent Projects</h3>
+                <div class="category-grid two-up">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+                            <h4 class="project-title">FPL Analytics</h4>
+                        </div>
                         <p class="project-description">
-                            A Fantasy Premier League decision tool that recommends transfers, captain and chip timing for any team, every gameweek.
+                            Live Fantasy Premier League app that recommends transfers, captain and chip timing for any team. Backtesting on 9,950 player-matches caught a feature bug; fixing it raised winning transfer picks from 55% to 82%.
                         </p>
-                    </div>
-                    <ul class="featured-points">
-                        <li>Projects every Premier League player's points by position, from match history, fixture difficulty and betting odds</li>
-                        <li>An optimizer (PuLP/HiGHS) plans transfers and chips over the next 6 gameweeks</li>
-                        <li>A walk-forward backtest on 9,950 player-matches caught a feature bug; fixing it raised winning transfer picks from <strong>55% to 82%</strong></li>
-                        <li>Hourly automated data pipeline on GitHub Actions, with 69 test files run on every push</li>
-                    </ul>
-                    <div class="featured-meta">
                         <div class="project-tech">
                             <span class="tech-tag">Python</span>
                             <span class="tech-tag">XGBoost</span>
                             <span class="tech-tag">PuLP</span>
-                            <span class="tech-tag">pandas</span>
                             <span class="tech-tag">Streamlit</span>
                             <span class="tech-tag">GitHub Actions</span>
                         </div>
-                        <div class="featured-links">
-                            <a class="btn btn-primary" href="https://fplanalytics.streamlit.app/?team_id=5558831" target="_blank" rel="noopener">View site ↗</a>
-                        </div>
+                        <a href="https://fplanalytics.streamlit.app/?team_id=5558831" class="project-link" target="_blank" rel="noopener">View site →</a>
                     </div>
-                </div>
-            </article>
 
-            <!-- Featured project: SBA credit risk (Power BI case study) -->
-            <article class="featured-project">
-                <div class="featured-shot">
-                    <!-- Animated tour of the report's pages; a still of the overview for visitors who turn off motion -->
-                    <picture>
-                        <source srcset="./sba-credit-risk.jpg" media="(prefers-reduced-motion: reduce)">
-                        <img src="./sba-dashboard-walkthrough.gif" width="1024" height="576"
-                             alt="Animated walkthrough of the Power BI report's ten pages: home, overview, credit risk, loan mix, geography, explore, risk model, forecast, what-if and methodology">
-                    </picture>
-                </div>
-                <div class="featured-body">
-                    <div class="featured-head">
-                        <p class="featured-label">Featured · Power BI case study</p>
-                        <h3 class="featured-title">SBA Lending Risk</h3>
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
+                            <h4 class="project-title">SBA Lending Risk</h4>
+                        </div>
                         <p class="project-description">
-                            Which industries cost small-business lenders the most? A credit-risk analysis of 949,395 SBA 7(a) loan records: 490,984 loans and $224.8B approved over FY2014–FY2023.
+                            Credit-risk analysis of 490,984 SBA loans ($224.8B approved). Transportation charges off 41% more often than similar loans, and a risk model using only approval-time data scores AUC 0.78 on unseen years. Ten-page Power BI report.
                         </p>
-                    </div>
-                    <ul class="featured-points">
-                        <li>Transportation loans charge off <strong>41% more often</strong> than similar loans; construction carries the most excess losses, <strong>$36M</strong> above its benchmark</li>
-                        <li>A risk model using only data known at approval scores <strong>AUC 0.78</strong> on later years it never saw (0.72 for a simple baseline); the riskiest 10% of loans hold 34% of charge-offs</li>
-                        <li>Ten-page Power BI report with 27 tables and 119 DAX measures, including a back-tested forecast and what-if pages</li>
-                        <li>241 automated validation checks and 59 robustness tests; the Python and SQL pipelines agree to the cent</li>
-                    </ul>
-                    <div class="featured-meta">
                         <div class="project-tech">
                             <span class="tech-tag">Python</span>
                             <span class="tech-tag">SQL</span>
                             <span class="tech-tag">Power BI</span>
                             <span class="tech-tag">DAX</span>
                             <span class="tech-tag">Excel</span>
-                            <span class="tech-tag">Statistics</span>
                         </div>
-                        <p class="featured-note">Code and Power BI file available on request.</p>
                     </div>
-                </div>
-            </article>
 
-            <!-- Featured project: Amazon customer retention (Tableau case study) -->
-            <article class="featured-project">
-                <div class="featured-shot">
-                    <img src="./amazon-retention.jpg" width="1200" height="677"
-                         alt="Tableau executive overview: headline figures, monthly spending, active accounts per month and what changed spending">
-                </div>
-                <div class="featured-body">
-                    <div class="featured-head">
-                        <p class="featured-label">Featured · Tableau case study</p>
-                        <h3 class="featured-title">Amazon Customer Retention</h3>
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
+                            <h4 class="project-title">Amazon Customer Retention</h4>
+                        </div>
                         <p class="project-description">
-                            When is a quiet customer actually lost? A test of a 90-day inactivity rule on five years of crowdsourced Amazon purchase histories: 1.74M purchase records from 5,015 shoppers and $41.3M in spending.
+                            Tests a 90-day inactivity rule on 1.74M Amazon purchase records from 5,015 shoppers. The rule flags 98.1% of accounts though most were still buying elsewhere; a targeting model reaches 88.2% precision. Seven Tableau dashboards.
                         </p>
-                    </div>
-                    <ul class="featured-points">
-                        <li>A 90-day category rule flags <strong>98.1%</strong> of accounts, yet 89.8% of those were still buying in other categories; a customer-level rule flags 10.0%</li>
-                        <li>Calendars sell at <strong>4.7×</strong> their usual rate in November–December: 76 of 84 holiday repeat buyers would have looked lost for most of the year</li>
-                        <li>A targeting model finds lapsed customer relationships that won't return with <strong>88.2%</strong> precision, against 72.1% for a recency rule</li>
-                        <li>Seven Tableau dashboards and an Excel campaign calculator; every quoted number is generated by the pipeline and checked by tests</li>
-                    </ul>
-                    <div class="featured-meta">
                         <div class="project-tech">
                             <span class="tech-tag">Python</span>
                             <span class="tech-tag">SQL</span>
                             <span class="tech-tag">DuckDB</span>
                             <span class="tech-tag">Tableau</span>
-                            <span class="tech-tag">Excel</span>
                             <span class="tech-tag">scikit-learn</span>
                         </div>
                     </div>
-                </div>
-            </article>
 
-            <!-- Featured project: Boston coffee run (Tableau + geospatial) -->
-            <article class="featured-project">
-                <div class="featured-shot">
-                    <img src="./boston-coffee-run.jpg" width="1200" height="750"
-                         alt="Tableau Compare chapter: share of residents within a walk of each brand, store counts and coverage by neighborhood">
-                </div>
-                <div class="featured-body">
-                    <div class="featured-head">
-                        <p class="featured-label">Featured · Tableau + geospatial analysis</p>
-                        <h3 class="featured-title">Boston's Morning Coffee Run</h3>
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span>
+                            <h4 class="project-title">Boston's Morning Coffee Run</h4>
+                        </div>
                         <p class="project-description">
-                            Dunkin' vs Starbucks: where each chain reaches Boston residents on foot, and where a new store would reach the most new people.
+                            Dunkin' vs Starbucks walk-up access across Boston: 52% of residents live within a 10-minute walk of a Dunkin', 22% of a Starbucks. Walking-network models pick one test site per brand. Six-chapter Tableau story.
                         </p>
-                    </div>
-                    <ul class="featured-points">
-                        <li><strong>52%</strong> of residents live within a 10-minute walk of a Dunkin', against 22% for a Starbucks (modeled)</li>
-                        <li>Of residents who walk to the T, <strong>29%</strong> could stop at a Dunkin' for 2 extra minutes or less, against 4% for Starbucks</li>
-                        <li>884 store records reconciled into 153 licensed stores, then walking-network routing and expansion scenarios for each brand</li>
-                        <li>Models kept only if they beat their baseline in at least 80% of 4,000 resamples; the result is one test site per brand</li>
-                    </ul>
-                    <div class="featured-meta">
                         <div class="project-tech">
                             <span class="tech-tag">Python</span>
                             <span class="tech-tag">Geospatial</span>
                             <span class="tech-tag">OpenStreetMap</span>
-                            <span class="tech-tag">Census data</span>
                             <span class="tech-tag">Tableau</span>
-                            <span class="tech-tag">Machine learning</span>
                         </div>
                     </div>
                 </div>
-            </article>
+            </div>
 
             <!-- AI/ML with Visualization Category -->
             <div class="project-category">
