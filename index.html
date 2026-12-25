@@ -812,6 +812,29 @@
             margin-bottom: 4rem;
         }
 
+        /* Project thumbnails: a 16:9 screenshot across the top of a card, cropped from its top-left corner */
+        .project-thumb {
+            aspect-ratio: 16 / 9;
+            margin-bottom: 1.25rem;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: #111;
+        }
+
+        .project-thumb picture {
+            display: block;
+            height: 100%;
+        }
+
+        .project-thumb img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top left;
+        }
+
         /* Recent projects: two cards per row, one on phones */
         .category-grid.two-up {
             grid-template-columns: repeat(2, 1fr);
@@ -1532,6 +1555,9 @@
                 <h3 class="category-title">Recent Projects</h3>
                 <div class="category-grid two-up">
                     <div class="project-card">
+                        <div class="project-thumb">
+                            <img src="./fpl-analytics.jpg" width="1200" height="590" alt="FPL Analytics home page: this week's recommended transfer, captain and chip plan">
+                        </div>
                         <div class="project-header">
                             <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
                             <h4 class="project-title">FPL Analytics</h4>
@@ -1550,6 +1576,13 @@
                     </div>
 
                     <div class="project-card">
+                        <div class="project-thumb">
+                            <!-- Animated tour of the report; a still of the overview for visitors who turn off motion -->
+                            <picture>
+                                <source srcset="./sba-credit-risk.jpg" media="(prefers-reduced-motion: reduce)">
+                                <img src="./sba-dashboard-walkthrough.gif" width="1024" height="576" alt="Animated walkthrough of the Power BI report's ten pages">
+                            </picture>
+                        </div>
                         <div class="project-header">
                             <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
                             <h4 class="project-title">SBA Lending Risk</h4>
@@ -1567,6 +1600,9 @@
                     </div>
 
                     <div class="project-card">
+                        <div class="project-thumb">
+                            <img src="./amazon-retention.jpg" width="1200" height="677" alt="Tableau executive overview: headline figures, monthly spending and active accounts">
+                        </div>
                         <div class="project-header">
                             <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
                             <h4 class="project-title">Amazon Customer Retention</h4>
@@ -1584,6 +1620,9 @@
                     </div>
 
                     <div class="project-card">
+                        <div class="project-thumb">
+                            <img src="./boston-coffee-run.jpg" width="1200" height="750" alt="Tableau Compare chapter: share of residents within a walk of each brand">
+                        </div>
                         <div class="project-header">
                             <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span>
                             <h4 class="project-title">Boston's Morning Coffee Run</h4>
