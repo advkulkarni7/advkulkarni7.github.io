@@ -34,9 +34,7 @@
             --muted: #9E9E9E;     /* grey text: 6.5:1 contrast on the dark background */
             --accent: #000000;
             --dark: #1A1A1A;
-            --light-gray: #F5F5F5;
-            --border: #CCCCCC;
-            --shadow: rgba(255, 255, 255, 0.1);
+            --nav-h: 3.6rem;      /* height of the fixed nav bar */
         }
 
         * {
@@ -147,244 +145,50 @@
             background: rgba(255, 255, 255, 0.05);
         }
 
-        /* Hero Section - Split Layout */
-        .hero {
-            min-height: 100vh;
+        /* Pages: each section fits one laptop screen; on phones they simply stack */
+        .page {
+            padding: calc(var(--nav-h) + 1.25rem) 2rem 1.5rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 6rem 2rem 2rem; /* top padding clears the fixed nav bar */
         }
 
-        /* Keep section headings clear of the fixed nav when jumping via the menu */
-        section {
-            scroll-margin-top: 4.5rem;
+        .page:nth-of-type(even) {
+            background: rgba(255, 255, 255, 0.02);
         }
 
-        .hero-split-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 4rem;
-            align-items: center;
+        .page-inner {
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
-            min-height: 80vh;
         }
 
-        /* Left Side - Photo */
-        .hero-left {
-            display: flex;
-            justify-content: center;
-            align-items: center;
+        @media (min-width: 901px) {
+            .page {
+                min-height: 100vh;
+            }
         }
 
-        .profile-photo-container {
+        .page-header {
             text-align: center;
+            margin-bottom: 1.75rem;
         }
 
-        .profile-photo {
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--primary);
-            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .profile-photo:hover {
-            transform: scale(1.05);
-            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
-        }
-
-        .hero-action-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .action-btn {
-            padding: 0.75rem 1.5rem;
-            min-width: 140px;
-            font-size: 0.9rem;
-        }
-
-        /* Right Side - Content */
-        .hero-right {
-            text-align: left;
-        }
-
-        .hero-content-summary {
-            margin-top: 2rem;
-        }
-
-        .value-proposition-condensed {
-            font-size: 1.2rem;
-            color: var(--muted);
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-
-        .technical-details {
-            font-size: 1rem;
-            color: var(--muted);
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-
-        .connect-btn {
-            background: var(--primary);
-            color: var(--accent);
-            border: 2px solid var(--primary);
-            padding: 0.75rem 2rem;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            border-radius: 6px;
-        }
-
-        .connect-btn:hover {
-            background: transparent;
-            color: var(--primary);
-        }
-
-        /* Legacy hero-content for compatibility */
-        .hero-content {
-            max-width: 800px;
-        }
-
-        .hero-subtitle {
+        .section-subtitle {
             font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
             color: var(--muted);
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.3rem;
         }
 
-        .hero-title {
-            font-family: 'Poppins', sans-serif; /* Updated to Poppins */
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            line-height: 1;
-            letter-spacing: -0.02em;
-        }
-
-        .hero-title .first-name,
-        .hero-title .last-name {
-            color: var(--primary); /* Both same color - clean white */
-        }
-
-        .hero-description {
-            font-size: 1.2rem;
-            color: var(--muted);
-            margin-bottom: 2.5rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* About Content Styles */
-        .about-content {
-            max-width: 800px;
-            margin: 1rem auto 2.5rem auto;
-            text-align: left;
-        }
-
-        /* Hero credibility line */
-        .hero-credibility {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.95rem;
-            color: var(--muted);
-            text-align: center;
-            margin-bottom: 2rem;
-            font-weight: 500;
-        }
-
-        .value-proposition {
-            font-size: 1.4rem;
-            color: var(--primary);
-            font-weight: 600;
-            margin-bottom: 2rem;
-            text-align: center;
-            line-height: 1.4;
-        }
-
-        /* Story Section */
-        .story-section {
-            margin-bottom: 2.5rem;
-        }
-
-        .story-title {
-            font-size: 1.8rem;
+        .page-title {
+            font-size: 2.2rem;
             font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            font-family: 'Poppins', sans-serif;
             text-transform: uppercase;
             letter-spacing: 1px;
-        }
-
-        .story-content p {
-            color: var(--muted);
-            font-size: 1rem;
-            line-height: 1.7;
-            margin-bottom: 1.2rem;
-        }
-
-        .story-content strong {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        /* Enhanced Tech Stack - Horizontal Layout */
-        .enhanced-tech-section {
-            margin-bottom: 2.5rem;
-        }
-
-        .tech-section-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            font-family: 'Fira Code', monospace;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            text-align: center;
-        }
-
-        .tech-categories-horizontal {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .tech-category-row {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .tech-category-row:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .category-header-inline {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .category-icon {
-            font-size: 1.3rem;
+            line-height: 1.15;
         }
 
         /* Line icons (inline SVG, sized by the surrounding font-size) */
@@ -399,92 +203,20 @@
             flex-shrink: 0;
         }
 
-        .category-icon, .work-icon, .edu-icon, .project-icon {
-            display: inline-flex;
-            color: var(--primary);
-        }
-
-        .category-title-inline {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-family: 'Fira Code', monospace;
-        }
-
-        .tech-skills-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .tech-skill-chip {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            padding: 0.4rem 0.9rem;
-            font-size: 0.85rem;
-            color: var(--primary);
-            font-weight: 500;
-            transition: all 0.3s ease;
-            cursor: default;
-        }
-
-        .tech-skill-chip:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-1px);
-        }
-
-        .tech-skill-chip.highlight {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            font-weight: 600;
-        }
-
-        .cta-text {
-            font-size: 1.1rem;
-            color: var(--primary);
-            text-align: center;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            font-style: italic;
-        }
-
-        /* Download resume button styling */
-        .btn-icon {
-            margin-right: 0.5rem;
-        }
-
-        .download-resume:hover {
-            background: var(--primary);
-            color: var(--accent);
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
+        /* Buttons */
         .btn {
-            padding: 1rem 2.5rem;
-            font-weight: 700;
-            text-decoration: none;
-            border-radius: 12px;
-            transition: all 0.3s ease;
             display: inline-block;
-            font-size: 0.95rem;
+            padding: 0.75rem 1.5rem;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
         }
 
         .btn-primary {
@@ -496,7 +228,6 @@
         .btn-primary:hover {
             background: var(--accent);
             color: var(--primary);
-            border-color: var(--primary);
         }
 
         .btn-outline {
@@ -510,204 +241,219 @@
             color: var(--accent);
         }
 
-        /* Section Styles */
-        .section {
-            padding: 5rem 2rem;
+        /* Page 1: intro (about a quarter of the screen), then summary and skills side by side */
+        .intro {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 1.75rem;
         }
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 3rem;
+        .intro-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.15);
         }
 
-        .section-subtitle {
+        .intro-hello {
             font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
             color: var(--muted);
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
+        }
+
+        .intro-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .intro-cred {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .intro-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .block-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1px;
+            margin-bottom: 0.9rem;
         }
 
-        .section-title {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 700;
-            margin-bottom: 1rem;
-            letter-spacing: -0.02em;
-        }
-
-        .section-description {
+        .summary p {
             color: var(--muted);
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 0.8rem;
         }
 
-        /* Split-Screen Timeline Section Styles */
-        .timeline-section {
-            background: rgba(255, 255, 255, 0.02);
+        .summary strong {
+            color: var(--primary);
+            font-weight: 600;
         }
 
-        .split-timeline-container {
-            max-width: 1100px;
-            margin: 0 auto;
+        .summary p.summary-close {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0;
         }
 
-        .split-timeline-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 2px solid var(--secondary);
-            border-radius: 12px;
-            padding: 2rem;
-            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
-        }
-
-        .split-timeline-grid {
+        .skills-grid {
             display: grid;
-            grid-template-columns: 1fr 80px 1fr;
-            gap: 0;
-            position: relative;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
         }
 
-        /* Central divider */
-        .divider {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        .skill-group {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
         }
 
-        .divider::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: calc(50% - 1px);
-            width: 2px;
-            background: linear-gradient(180deg, transparent 0%, var(--secondary) 10%, var(--secondary) 90%, transparent 100%);
-        }
-
-        /* Work side styling */
-        .work-side {
-            padding-right: 1.5rem;
-        }
-
-        .work-side .work-item:first-of-type {
-            margin-top: 1rem; /* Offset first work card slightly lower */
-        }
-
-        .work-header, .edu-header {
+        .skill-group h3 {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 2rem;
-            padding-bottom: 0.75rem;
+            gap: 0.5rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.6rem;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .chip {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+
+        .chip.key {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+        }
+
+        /* Page 2: work on the left, education on the right, each as a compact timeline */
+        .career-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .col-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.1rem;
             border-bottom: 2px solid var(--secondary);
         }
 
-        .work-icon, .edu-icon {
-            font-size: 1.5rem;
-        }
-
-        .section-label {
-            font-size: 1.2rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .work-item, .edu-item {
-            background: rgba(255, 255, 255, 0.03);
-            border: 2px solid var(--secondary);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .work-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: var(--primary);
-            transform: translateX(-5px);
-        }
-
-        .edu-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: var(--primary);
-            transform: translateX(5px);
-        }
-
-        .work-item::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            right: calc(-1 * (1.5rem + 40px));
-            width: calc(1.5rem + 40px);
-            height: 2px;
-            background: var(--secondary);
-            transform: translateY(-50%);
-        }
-
-        /* Education side styling */
-        .edu-side {
-            padding-left: 1.5rem;
-        }
-
-        .edu-item::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: calc(-1 * (1.5rem + 40px));
-            width: calc(1.5rem + 40px);
-            height: 2px;
-            background: var(--secondary);
-            transform: translateY(-50%);
-        }
-
-        /* Item content styling */
-        .item-date {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-bottom: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .item-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .item-company {
-            color: var(--muted);
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .item-description {
-            color: var(--muted);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        .item-description ul {
+        .timeline {
             list-style: none;
-            padding: 0;
+            border-left: 2px solid var(--secondary);
+            padding-left: 1.4rem;
         }
 
-        .item-description li {
+        .tl-item {
             position: relative;
-            padding-left: 1.2rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 1.15rem;
         }
 
-        .item-description li::before {
+        .tl-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-1.4rem - 7px);
+            top: 0.35rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--dark);
+        }
+
+        .tl-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            column-gap: 1rem;
+        }
+
+        .tl-title {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .tl-org {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .tl-date {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .tl-points {
+            list-style: none;
+            margin-top: 0.25rem;
+        }
+
+        .tl-points li {
+            position: relative;
+            padding-left: 1rem;
+            color: var(--muted);
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .tl-points li::before {
             content: '▸';
             position: absolute;
             left: 0;
@@ -715,107 +461,33 @@
             font-weight: 700;
         }
 
-        /* Connection dots */
-        .connection-dot {
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            background: var(--primary);
-            border: 2px solid var(--accent);
-            border-radius: 50%;
-            left: calc(50% - 6px);
-            transform: translateY(-50%);
-            z-index: 3;
+        /* Page 3: the four recent projects in a 2x2 grid (thumbnail beside the text), the rest as small tiles */
+        .rp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
         }
 
-        /* Special fade out styling for Pune University */
-        .edu-item.fade-out {
-            opacity: 0.8; /* Keep content very visible */
-            border-bottom: none; /* Remove bottom border */
-            border-radius: 12px 12px 0 0; /* Keep top corners rounded, remove bottom corners */
-            margin-bottom: 4rem; /* More space below for extended effect */
-            overflow: visible; /* Allow fade to extend beyond card */
+        .rp-card {
+            display: grid;
+            grid-template-columns: 40% 1fr;
+            gap: 1rem;
+            align-items: start;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--secondary);
+            border-radius: 12px;
+            padding: 1rem;
+            transition: border-color 0.3s ease, background 0.3s ease;
         }
 
-        .edu-item.fade-out::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: -2px; /* Extend to cover left border */
-            right: -2px; /* Extend to cover right border */
-            height: 60%; /* Taller fade area extending beyond card */
-            background: linear-gradient(to bottom, 
-                transparent 0%,                      /* Completely clear */
-                transparent 20%,                     /* Clear for longer */
-                rgba(26, 26, 26, 0.02) 30%,        /* Very subtle start */
-                rgba(26, 26, 26, 0.05) 40%,        /* Gentle */
-                rgba(26, 26, 26, 0.10) 50%,        /* Still gentle */
-                rgba(26, 26, 26, 0.18) 60%,        /* Gradual */
-                rgba(26, 26, 26, 0.28) 70%,        /* More noticeable */
-                rgba(26, 26, 26, 0.40) 80%,        /* Stronger */
-                rgba(26, 26, 26, 0.55) 90%,        /* Near bottom */
-                rgba(26, 26, 26, 0.72) 100%        /* Extended fade - covers everything */
-            );
-            pointer-events: none;
-            z-index: 2; /* Above borders and content */
+        .rp-card:hover {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
         }
 
-        .edu-item.fade-out::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: calc(-1 * (1.5rem + 40px));
-            width: calc(1.5rem + 40px);
-            height: 2px;
-            background: var(--secondary);
-            transform: translateY(-50%);
-            z-index: 3; /* Above fade effect */
-        }
-
-        /* Mobile responsive for split timeline */
-        @media (max-width: 900px) {
-            .split-timeline-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .divider {
-                display: none;
-            }
-
-            .work-side, .edu-side {
-                padding: 0;
-            }
-
-            .work-item::after,
-            .edu-item::before {
-                display: none;
-            }
-
-            .work-item:hover,
-            .edu-item:hover {
-                transform: translateY(-3px);
-            }
-        }
-
-        /* Projects Section */
-        .projects {
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        .projects-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .project-category {
-            margin-bottom: 4rem;
-        }
-
-        /* Project thumbnails: a 16:9 screenshot across the top of a card, cropped from its top-left corner */
         .project-thumb {
-            aspect-ratio: 16 / 9;
-            margin-bottom: 1.25rem;
+            aspect-ratio: 16 / 10;
             border-radius: 8px;
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.15);
@@ -835,145 +507,159 @@
             object-position: top left;
         }
 
-        /* Recent projects: two cards per row, one on phones */
-        .category-grid.two-up {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        @media (max-width: 768px) {
-            .category-grid.two-up {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .category-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 2rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-align: center;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid var(--secondary);
-        }
-
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 2px solid var(--secondary);
-            border-radius: 12px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
-        }
-
-        .project-card:hover {
-            border-color: var(--primary);
-            background: rgba(255, 255, 255, 0.05);
-            transform: translateY(-8px);
-            box-shadow: 0 12px 30px rgba(255, 255, 255, 0.2);
-        }
-
-        .project-header {
+        .rp-title {
             display: flex;
             align-items: center;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-icon {
-            font-size: 2rem;
-        }
-
-        .project-title {
-            font-size: 1.3rem;
+            gap: 0.5rem;
+            font-size: 0.95rem;
             font-weight: 700;
-            color: var(--primary);
-            line-height: 1.3;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            line-height: 1.25;
+            margin-bottom: 0.4rem;
         }
 
-        .project-description {
+        .rp-text {
             color: var(--muted);
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            margin-bottom: 0.55rem;
         }
 
-        .project-tech {
+        .tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
+            gap: 0.3rem;
         }
 
-        .tech-tag {
-            padding: 0.3rem 0.8rem;
+        .tag {
+            padding: 0.15rem 0.5rem;
             background: var(--accent);
             color: var(--primary);
-            border-radius: 8px;
-            font-size: 0.75rem;
+            border-radius: 6px;
             font-family: 'Fira Code', monospace;
+            font-size: 0.65rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
 
         .project-link {
+            display: inline-block;
+            margin-top: 0.55rem;
             color: var(--primary);
-            text-decoration: none;
+            font-size: 0.8rem;
             font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: color 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            text-decoration: none;
         }
 
         .project-link:hover {
+            text-decoration: underline;
+        }
+
+        .more-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
             color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.6rem;
         }
 
-        /* Contact Section */
-        .contact {
-            padding: 4rem 2rem;
-            text-align: center;
+        .more-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
         }
 
-        /* Contact Form Styles */
-        .contact-form-container {
-            max-width: 600px;
-            margin: 0 auto;
+        .more-tile {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 0.75rem 0.9rem;
+        }
+
+        .more-tile > .icon {
+            font-size: 1.2rem;
+            margin-top: 0.1rem;
+        }
+
+        .more-tile h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        /* Page 4: a short note and direct links beside the form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-intro {
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.6rem;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.6rem 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.35);
         }
 
         .contact-form {
             background: rgba(255, 255, 255, 0.03);
             border: 2px solid var(--secondary);
             border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
+            padding: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
         }
 
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
 
         .form-group label {
             display: block;
             font-family: 'Fira Code', monospace;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
         }
 
         .required {
@@ -987,7 +673,7 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 8px;
-            padding: 0.75rem 1rem;
+            padding: 0.7rem 0.9rem;
             color: var(--primary);
             font-size: 0.95rem;
             font-family: 'Inter', sans-serif;
@@ -1009,221 +695,27 @@
 
         .form-group textarea {
             resize: vertical;
-            min-height: 120px;
+            min-height: 110px;
         }
 
         .form-note {
             display: block;
-            margin-top: 0.5rem;
+            margin-top: 0.35rem;
             color: var(--muted);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-style: italic;
         }
 
         .form-buttons {
             display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-top: 2rem;
-        }
-
-        .form-submit {
-            min-width: 150px;
-        }
-
-        .form-reset {
-            min-width: 100px;
-        }
-
-        /* Alternative Contact */
-        .alternative-contact {
-            text-align: center;
-            padding: 1.5rem;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-        }
-
-        .alt-contact-text {
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            font-style: italic;
-        }
-
-        .alt-contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .alt-contact-link {
-            color: var(--primary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            padding: 0.5rem 1rem;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 6px;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .alt-contact-link:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-1px);
-        }
-
-        /* Footer */
-        footer {
-            padding: 2rem;
-            text-align: center;
-            border-top: 2px solid var(--primary);
-            background: var(--accent);
-        }
-
-        .footer-text {
-            color: var(--primary);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .mobile-menu-btn {
-                display: block;
-            }
-            
-            .hero-title {
-                font-size: clamp(2.5rem, 10vw, 4rem);
-            }
-            
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .btn {
-                width: 100%;
-                max-width: 300px;
-                text-align: center;
-            }
-            
-            .experience-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            
-            .category-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .section {
-                padding: 3rem 1rem;
-            }
-            
-            .about-content {
-                text-align: left;
-                padding: 0 1rem;
-                max-width: 100%;
-            }
-            
-            .story-content p {
-                font-size: 0.95rem;
-                line-height: 1.6;
-            }
-            
-            .tech-skills-grid {
-                gap: 0.4rem;
-            }
-            
-            .tech-skill-chip {
-                font-size: 0.8rem;
-                padding: 0.3rem 0.7rem;
-            }
-            
-            .tech-category-row {
-                padding: 1rem;
-            }
-            
-            .category-header-inline {
-                gap: 0.75rem;
-            }
-            
-            .category-title-inline {
-                font-size: 0.9rem;
-            }
-            
-            .hero-credibility {
-                font-size: 0.85rem;
-                padding: 0 1rem;
-            }
-
-            /* One fact per line on phones instead of wrapping mid-phrase */
-            .cred-item {
-                display: block;
-            }
-
-            .cred-sep,
-            .hero-credibility br {
-                display: none;
-            }
-            
-            .value-proposition {
-                font-size: 1.2rem;
-            }
-
-            /* Split Layout Mobile Styles */
-            .hero-split-layout {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-                text-align: center;
-                min-height: auto;
-            }
-
-            .hero-right {
-                text-align: center;
-            }
-
-            .profile-photo {
-                width: 250px;
-                height: 250px;
-            }
-
-            .hero-action-buttons {
-                justify-content: center;
-                gap: 0.75rem;
-            }
-
-            .action-btn {
-                min-width: 120px;
-                font-size: 0.85rem;
-                padding: 0.6rem 1rem;
-            }
-
-            .value-proposition-condensed {
-                font-size: 1.1rem;
-            }
-
-            .connect-btn {
-                padding: 0.6rem 1.5rem;
-            }
+            gap: 0.75rem;
         }
 
         /* Contact form result message */
         .form-status {
-            margin-top: 1rem;
+            margin-top: 0.75rem;
             min-height: 1.5em;
             font-size: 0.9rem;
-            color: var(--primary);
         }
 
         .form-status.error {
@@ -1232,6 +724,97 @@
 
         .form-status a {
             color: inherit;
+        }
+
+        /* Footer */
+        footer {
+            padding: 1.25rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--primary);
+            background: var(--accent);
+        }
+
+        .footer-text {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tablets and phones: columns stack */
+        @media (max-width: 900px) {
+            .home-grid,
+            .career-grid,
+            .contact-grid,
+            .rp-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home-grid,
+            .career-grid,
+            .contact-grid {
+                gap: 2rem;
+            }
+
+            .more-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .page {
+                padding: calc(var(--nav-h) + 1rem) 1.25rem 2.5rem;
+            }
+
+            .intro {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .intro-photo {
+                width: 120px;
+                height: 120px;
+            }
+
+            .intro-name {
+                font-size: 2.2rem;
+            }
+
+            .intro-actions {
+                justify-content: center;
+            }
+
+            /* One fact per line on phones instead of wrapping mid-phrase */
+            .cred-item {
+                display: block;
+            }
+
+            .cred-sep,
+            .intro-cred br {
+                display: none;
+            }
+
+            .page-title {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .rp-card,
+            .more-grid,
+            .skills-grid,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* Visitors who ask their device for less motion get no animations */
@@ -1266,271 +849,91 @@
     </nav>
 
     <main>
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-split-layout">
-            <!-- Left Side - Photo -->
-            <div class="hero-left">
-                <div class="profile-photo-container">
-                    <img src="./profile-photo.jpg" alt="Advait Kulkarni" class="profile-photo">                   <!-- Buttons below photo -->
-                    <div class="hero-action-buttons">
-                        <a href="#contact" class="btn btn-outline action-btn">
-                            Say Hi! →
-                        </a>
-                        <a href="./resume.pdf" class="btn btn-primary action-btn" target="_blank" download="Advait_Kulkarni_Resume.pdf">
-                            My resume ↓
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Side - Content -->
-            <div class="hero-right">
-                <p class="hero-subtitle">// Hello, I'm</p>
-                <h1 class="hero-title">
-                    <span class="first-name">ADVAIT</span>
-                    <span class="last-name">KULKARNI</span>
-                </h1>
-                
-                <!-- Credibility Line -->
-                <p class="hero-credibility">
-                    <span class="cred-item">Data Analyst at Acnovate</span><span class="cred-sep"> • </span><span class="cred-item">Boston, MA (open to relocation)</span><br>
-                    <span class="cred-item">M.S. Information Systems, Northeastern University</span><span class="cred-sep"> • </span><span class="cred-item">5+ years in data analytics</span>
-                </p>
-                
-                <div class="hero-content-summary">
-                    <!-- Condensed Value Proposition -->
-                    <p class="value-proposition-condensed">
-                        Data Analyst who likes turning messy data into clean, reliable systems and insights people actually use.
+    <!-- Page 1: intro, summary and technical expertise -->
+    <section class="page" id="home">
+        <div class="page-inner">
+            <div class="intro">
+                <img src="./profile-photo.jpg" alt="Advait Kulkarni" class="intro-photo" width="150" height="150">
+                <div class="intro-text">
+                    <p class="intro-hello">// Hello, I'm</p>
+                    <h1 class="intro-name">Advait Kulkarni</h1>
+                    <p class="intro-cred">
+                        <span class="cred-item">Data Analyst at Acnovate</span><span class="cred-sep"> • </span><span class="cred-item">5+ years in data analytics</span><span class="cred-sep"> • </span><span class="cred-item">Boston, MA (open to relocation)</span><br>
+                        <span class="cred-item">M.S. Information Systems, Northeastern University</span>
                     </p>
-
-                    <p class="technical-details">
-                        I deliver end-to-end analytics: Python and SQL pipelines, tested data models, and the Power BI dashboards leaders rely on, plus ML and LLM-based automation where it adds clear value.
-                    </p>
-                    
-                    <!-- Connect Button -->
-                    <a href="https://www.linkedin.com/in/advait-kulkarni--7--/" class="btn btn-accent connect-btn" target="_blank">
-                        Connect ↗
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Full Story Section (Below the split) -->
-        <div class="about-content">
-                <!-- My Story -->
-                <div class="story-section">
-                    <h2 class="story-title">My Story:</h2>
-                    <div class="story-content">
-                        <p>At <strong>Acnovate</strong>, where I interned in 2025 and returned as a Data Analyst in 2026, I build the Power BI dashboards directors use to track pipeline, revenue and delivery, and the automated pipelines behind them—replacing manual data pulls and spreadsheets with clean, reliable data running in the background. That's the kind of work I enjoy most: building maintainable analytics pipelines that remove repetitive manual effort.</p>
-                        
-                        <p>Before that at <strong>Wai Technologies</strong>, I delivered Power BI dashboards for healthcare clients including Florida Orthopedic Institute and Cepheid, and supported reporting automation that made insights self-serve. One dashboard initiative reduced ad-hoc reporting requests by ~60% by answering common questions upfront—showing me the difference between displaying data and solving problems with it. Alongside analytics, I also contributed to full-stack development work using .NET/C# and Angular.</p>
-                        
-                        <p>Earlier at <strong>Tribbianis</strong>, I built Excel + VBA tools that became team standards for operational tracking—simple, durable solutions people still rely on. I also worked on application development there, strengthening my fundamentals in shipping features end-to-end.</p>
-                        
-                        <p>Across roles, my work spans data analysis and automation (dashboards, SQL, reporting pipelines), and I've expanded into AI/ML and agentic AI workflows that process and analyze data autonomously when it adds clear value. <strong>I like having options: sometimes the answer is a dashboard, sometimes it's a predictive model, and sometimes it's a complete production app.</strong></p>
-                    </div>
-                </div>
-                
-                <!-- Enhanced Tech Stack - Horizontal Layout -->
-                <div class="enhanced-tech-section">
-                    <h2 class="tech-section-title">Technical Expertise:</h2>
-                    
-                    <div class="tech-categories-horizontal">
-                        
-                        <div class="tech-category-row">
-                            <div class="category-header-inline">
-                                <span class="category-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg></span>
-                                <h3 class="category-title-inline">Data Analytics & BI</h3>
-                            </div>
-                            <div class="tech-skills-grid">
-                                <span class="tech-skill-chip highlight">Power BI</span>
-                                <span class="tech-skill-chip highlight">Tableau</span>
-                                <span class="tech-skill-chip highlight">SQL</span>
-                                <span class="tech-skill-chip highlight">Excel</span>
-                                <span class="tech-skill-chip">Azure Data Factory</span>
-                                <span class="tech-skill-chip">DAX</span>
-                                <span class="tech-skill-chip">M Query</span>
-                                <span class="tech-skill-chip">ETL Pipelines</span>
-                                <span class="tech-skill-chip">Data Modeling</span>
-                                <span class="tech-skill-chip">Complex Dashboards</span>
-                            </div>
-                        </div>
-
-                        <div class="tech-category-row">
-                            <div class="category-header-inline">
-                                <span class="category-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-                                <h3 class="category-title-inline">Programming & Development</h3>
-                            </div>
-                            <div class="tech-skills-grid">
-                                <span class="tech-skill-chip highlight">Python</span>
-                                <span class="tech-skill-chip highlight">C# (.NET)</span>
-                                <span class="tech-skill-chip highlight">Angular</span>
-                                <span class="tech-skill-chip">pandas</span>
-                                <span class="tech-skill-chip">NumPy</span>
-                                <span class="tech-skill-chip">scikit-learn</span>
-                                <span class="tech-skill-chip">XGBoost</span>
-                                <span class="tech-skill-chip">RESTful APIs</span>
-                                <span class="tech-skill-chip">Git</span>
-                                <span class="tech-skill-chip">R</span>
-                            </div>
-                        </div>
-
-                        <div class="tech-category-row">
-                            <div class="category-header-inline">
-                                <span class="category-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
-                                <h3 class="category-title-inline">AI/ML & Automation</h3>
-                            </div>
-                            <div class="tech-skills-grid">
-                                <span class="tech-skill-chip highlight">Machine Learning</span>
-                                <span class="tech-skill-chip highlight">LLM Integration</span>
-                                <span class="tech-skill-chip">Agentic AI Workflows</span>
-                                <span class="tech-skill-chip">Predictive Analytics</span>
-                                <span class="tech-skill-chip">Feature Engineering</span>
-                                <span class="tech-skill-chip">Power Automate</span>
-                                <span class="tech-skill-chip">Python Automation</span>
-                                <span class="tech-skill-chip">VBA Macros</span>
-                            </div>
-                        </div>
-
-                        <div class="tech-category-row">
-                            <div class="category-header-inline">
-                                <span class="category-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
-                                <h3 class="category-title-inline">Analytics & Business Intelligence</h3>
-                            </div>
-                            <div class="tech-skills-grid">
-                                <span class="tech-skill-chip highlight">A/B Testing</span>
-                                <span class="tech-skill-chip highlight">KPI Design</span>
-                                <span class="tech-skill-chip">Funnel Analysis</span>
-                                <span class="tech-skill-chip">Customer Analytics</span>
-                                <span class="tech-skill-chip">ROI Analysis</span>
-                                <span class="tech-skill-chip">Healthcare Analytics</span>
-                                <span class="tech-skill-chip">Manufacturing Analytics</span>
-                                <span class="tech-skill-chip">Financial Services</span>
-                            </div>
-                        </div>
-
+                    <div class="intro-actions">
+                        <a href="./resume.pdf" class="btn btn-primary" target="_blank" download="Advait_Kulkarni_Resume.pdf">My resume ↓</a>
+                        <a href="#contact" class="btn btn-outline">Say Hi! →</a>
+                        <a href="https://www.linkedin.com/in/advait-kulkarni--7--/" class="btn btn-outline" target="_blank" rel="noopener">Connect ↗</a>
                     </div>
                 </div>
             </div>
-            
-        </div>
-    </section>
 
-    <!-- Career & Education Split-Screen Timeline Section -->
-    <section class="section timeline-section" id="experience">
-        <div class="section-header">
-            <p class="section-subtitle">Journey</p>
-            <h2 class="section-title">CAREER & EDUCATION TIMELINE</h2>
-            <p class="section-description">
-                5+ years of data analytics in India and the US, and a Master's from Northeastern University
-            </p>
-        </div>
+            <div class="home-grid">
+                <div class="summary">
+                    <h2 class="block-title">Summary</h2>
+                    <p>Data Analyst with <strong>5+ years</strong> of turning scattered, messy data into reporting that teams trust and use every day. At <strong>Acnovate</strong>, I build the Power BI dashboards directors use to track pipeline, revenue and delivery, on Python, SQL and dbt pipelines that bring 6+ systems into Amazon Redshift.</p>
+                    <p>Before that, at <strong>Wai Technologies</strong>, my reporting work saved <strong>$120K+ a year</strong>, cut ad-hoc requests by <strong>60%</strong> and lifted pipeline accuracy from <strong>89% to 98%</strong>. At <strong>Tribbianis</strong>, my forecasts guided <strong>$2M+</strong> in budget decisions.</p>
+                    <p class="summary-close">I use whatever answers the question best: a dashboard, a predictive model or a full production app.</p>
+                </div>
 
-        <div class="split-timeline-container">
-            <div class="split-timeline-card">
-                <div class="split-timeline-grid">
-                    <!-- Left side - Work Experience -->
-                    <div class="work-side">
-                        <div class="work-header">
-                            <span class="work-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-                            <span class="section-label">Work Experience</span>
-                        </div>
-
-                        <!-- Current role -->
-                        <div class="work-item" id="work-acnovate">
-                            <div class="item-date">Apr 2026 — Present</div>
-                            <div class="item-title">Data Analyst</div>
-                            <div class="item-company">Acnovate Corporation</div>
-                            <div class="item-description">
-                                <ul>
-                                    <li>Built the Power BI dashboards directors and senior managers use to track pipeline, revenue, SLAs and delivery, cutting manual reporting effort by 35%</li>
-                                    <li>Consolidated 6+ source systems, including SAP ERP, into Amazon Redshift with Python ETL, Azure Data Factory and tested dbt models</li>
-                                    <li>Designed an LLM-based text classifier with 92% agreement with human labels, cutting manual categorization time by 60%</li>
-                                </ul>
+                <div class="skills">
+                    <h2 class="block-title">Technical Expertise</h2>
+                    <div class="skills-grid">
+                        <div class="skill-group">
+                            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg> Data Analytics & BI</h3>
+                            <div class="chips">
+                                <span class="chip key">Power BI</span>
+                                <span class="chip key">Tableau</span>
+                                <span class="chip key">SQL</span>
+                                <span class="chip key">Excel</span>
+                                <span class="chip">Azure Data Factory</span>
+                                <span class="chip">DAX</span>
+                                <span class="chip">M Query</span>
+                                <span class="chip">ETL Pipelines</span>
+                                <span class="chip">Data Modeling</span>
+                                <span class="chip">Complex Dashboards</span>
                             </div>
                         </div>
-
-                        <!-- Internship, 2025 -->
-                        <div class="work-item" id="work-acnovate-intern">
-                            <div class="item-date">Jan 2025 — May 2025</div>
-                            <div class="item-title">Data Analyst Intern</div>
-                            <div class="item-company">Acnovate Corporation</div>
-                            <div class="item-description">
-                                <ul>
-                                    <li>Saved $55K a year by replacing manual Excel cleaning with Python ETL pipelines into Amazon Redshift, cutting processing time by 35%</li>
-                                    <li>Designed an A/B test framework for feature release timing that lifted user adoption 18%</li>
-                                    <li>Added the team's first automated KPI quality gate, catching 3 critical data incidents before they reached executive dashboards</li>
-                                </ul>
+                        <div class="skill-group">
+                            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Programming & Development</h3>
+                            <div class="chips">
+                                <span class="chip key">Python</span>
+                                <span class="chip key">C# (.NET)</span>
+                                <span class="chip key">Angular</span>
+                                <span class="chip">pandas</span>
+                                <span class="chip">NumPy</span>
+                                <span class="chip">scikit-learn</span>
+                                <span class="chip">XGBoost</span>
+                                <span class="chip">RESTful APIs</span>
+                                <span class="chip">Git</span>
+                                <span class="chip">R</span>
                             </div>
                         </div>
-
-                        <!-- 2021-2023 Work -->
-                        <div class="work-item" id="work-wai">
-                            <div class="item-date">Oct 2021 — Aug 2023</div>
-                            <div class="item-title">Data Analyst</div>
-                            <div class="item-company">Wai Technologies Pvt. Ltd.</div>
-                            <div class="item-description">
-                                <ul>
-                                    <li>Delivered a Power BI data model (12 tables, 40+ DAX measures) that automated KPI reporting for 500+ users, saving $120K+ a year and eliminating 60% of ad-hoc requests</li>
-                                    <li>Lifted pipeline accuracy from 89% to 98% by isolating the 3 fields behind 80% of data entry errors and redesigning the ETL in Azure Data Factory</li>
-                                    <li>Traced 3 quarters of reporting discrepancies to a silent SQL Server ingestion failure and added validation checkpoints</li>
-                                </ul>
+                        <div class="skill-group">
+                            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg> AI/ML & Automation</h3>
+                            <div class="chips">
+                                <span class="chip key">Machine Learning</span>
+                                <span class="chip key">LLM Integration</span>
+                                <span class="chip">Agentic AI Workflows</span>
+                                <span class="chip">Predictive Analytics</span>
+                                <span class="chip">Feature Engineering</span>
+                                <span class="chip">Power Automate</span>
+                                <span class="chip">Python Automation</span>
+                                <span class="chip">VBA Macros</span>
                             </div>
                         </div>
-
-                        <!-- 2018-2021 Work -->
-                        <div class="work-item" id="work-tribbianis">
-                            <div class="item-date">Nov 2018 — Jun 2021</div>
-                            <div class="item-title">Data Analyst</div>
-                            <div class="item-company">Tribbianis Software Solutions</div>
-                            <div class="item-description">
-                                <ul>
-                                    <li>Built regression-based quarterly forecasts in R behind $2M+ in annual budget reallocation across 3 business units</li>
-                                    <li>Introduced the organization's first Python data quality pipeline, cutting data preparation time by 80%</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Center divider -->
-                    <div class="divider">
-                        <div class="connection-dot" style="top: 6rem;"></div>
-                        <div class="connection-dot" style="top: 48rem;"></div>
-                    </div>
-
-                    <!-- Right side - Education -->
-                    <div class="edu-side">
-                        <div class="edu-header">
-                            <span class="edu-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></span>
-                            <span class="section-label">Education</span>
-                        </div>
-
-                        <!-- Master's: lined up with the Acnovate internship by alignEducation() -->
-                        <div class="edu-item" data-align-with="work-acnovate-intern">
-                            <div class="item-date">Sep 2023 — Dec 2025</div>
-                            <div class="item-title">M.S. Information Systems</div>
-                            <div class="item-company">Northeastern University, Boston</div>
-                            <div class="item-description">
-                                <ul>
-                                    <li><strong>GPA:</strong> 3.7/4.0</li>
-                                    <li>Specialization in data analytics and business intelligence</li>
-                                    <li>Capstone: Predictive analytics dashboard for real estate</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- Bachelor's: lined up with Tribbianis by alignEducation() -->
-                        <div class="edu-item fade-out" data-align-with="work-tribbianis">
-                            <div class="item-date">Graduated Aug 2018</div>
-                            <div class="item-title">B.E. Computer Engineering</div>
-                            <div class="item-company">Pune University, India</div>
-                            <div class="item-description">
-                                <ul>
-                                    <li><strong>GPA:</strong> 8.2/10.0</li>
-                                    <li>Foundation in algorithms and software development</li>
-                                    <li>Final project: Data mining for student analytics</li>
-                                </ul>
+                        <div class="skill-group">
+                            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> Analytics & Business Intelligence</h3>
+                            <div class="chips">
+                                <span class="chip key">A/B Testing</span>
+                                <span class="chip key">KPI Design</span>
+                                <span class="chip">Funnel Analysis</span>
+                                <span class="chip">Customer Analytics</span>
+                                <span class="chip">ROI Analysis</span>
+                                <span class="chip">Healthcare Analytics</span>
+                                <span class="chip">Manufacturing Analytics</span>
+                                <span class="chip">Financial Services</span>
                             </div>
                         </div>
                     </div>
@@ -1539,300 +942,274 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="section projects" id="projects">
-        <div class="section-header">
-            <p class="section-subtitle">Portfolio</p>
-            <h2 class="section-title">FEATURED PROJECTS</h2>
-            <p class="section-description">
-                Data analytics and machine learning projects focused on business impact and actionable insights
-            </p>
-        </div>
+    <!-- Page 2: career and education -->
+    <section class="page" id="experience">
+        <div class="page-inner">
+            <header class="page-header">
+                <p class="section-subtitle">Journey</p>
+                <h2 class="page-title">Career & Education</h2>
+            </header>
 
-        <div class="projects-container">
-            <!-- Recent projects: two cards per row (one on phones) -->
-            <div class="project-category">
-                <h3 class="category-title">Recent Projects</h3>
-                <div class="category-grid two-up">
-                    <div class="project-card">
-                        <div class="project-thumb">
-                            <img src="./fpl-analytics.jpg" width="1200" height="590" alt="FPL Analytics home page: this week's recommended transfer, captain and chip plan">
-                        </div>
-                        <div class="project-header">
-                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
-                            <h4 class="project-title">FPL Analytics</h4>
-                        </div>
-                        <p class="project-description">
-                            Live Fantasy Premier League app that recommends transfers, captain and chip timing for any team. Backtesting on 9,950 player-matches caught a feature bug; fixing it raised winning transfer picks from 55% to 82%.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">XGBoost</span>
-                            <span class="tech-tag">PuLP</span>
-                            <span class="tech-tag">Streamlit</span>
-                            <span class="tech-tag">GitHub Actions</span>
+            <div class="career-grid">
+                <div>
+                    <h3 class="col-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Work Experience</h3>
+                    <ol class="timeline">
+                        <li class="tl-item">
+                            <div class="tl-head">
+                                <h4 class="tl-title">Data Analyst <span class="tl-org">· Acnovate Corporation</span></h4>
+                                <span class="tl-date">Apr 2026 — Present</span>
+                            </div>
+                            <ul class="tl-points">
+                                <li>Built the Power BI dashboards directors use; cut manual reporting effort 35%</li>
+                                <li>Python, Azure Data Factory and dbt pipelines bringing 6+ systems into Redshift</li>
+                            </ul>
+                        </li>
+                        <li class="tl-item">
+                            <div class="tl-head">
+                                <h4 class="tl-title">Data Analyst Intern <span class="tl-org">· Acnovate Corporation</span></h4>
+                                <span class="tl-date">Jan 2025 — May 2025</span>
+                            </div>
+                            <ul class="tl-points">
+                                <li>Replaced manual Excel cleaning with Python ETL into Redshift, saving $55K a year</li>
+                                <li>A/B test framework for feature release timing that lifted user adoption 18%</li>
+                            </ul>
+                        </li>
+                        <li class="tl-item">
+                            <div class="tl-head">
+                                <h4 class="tl-title">Data Analyst <span class="tl-org">· Wai Technologies Pvt. Ltd.</span></h4>
+                                <span class="tl-date">Oct 2021 — Aug 2023</span>
+                            </div>
+                            <ul class="tl-points">
+                                <li>Power BI model for 500+ users: $120K+ saved a year, 60% fewer ad-hoc requests</li>
+                                <li>Redesigned Azure Data Factory ETL, lifting pipeline accuracy from 89% to 98%</li>
+                            </ul>
+                        </li>
+                        <li class="tl-item">
+                            <div class="tl-head">
+                                <h4 class="tl-title">Data Analyst <span class="tl-org">· Tribbianis Software Solutions</span></h4>
+                                <span class="tl-date">Nov 2018 — Jun 2021</span>
+                            </div>
+                            <ul class="tl-points">
+                                <li>Regression forecasts in R behind $2M+ in annual budget reallocation</li>
+                                <li>Built the first Python data-quality pipeline, cutting data prep time 80%</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <div>
+                    <h3 class="col-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg> Education</h3>
+                    <ol class="timeline">
+                        <li class="tl-item">
+                            <div class="tl-head">
+                                <h4 class="tl-title">M.S. Information Systems</h4>
+                                <span class="tl-date">Sep 2023 — Dec 2025</span>
+                            </div>
+                            <ul class="tl-points">
+                                <li>Northeastern University, Boston · GPA 3.7/4.0</li>
+                                <li>Focus: data analytics and business intelligence</li>
+                                <li>Capstone: predictive analytics dashboard for real estate</li>
+                            </ul>
+                        </li>
+                        <li class="tl-item">
+                            <div class="tl-head">
+                                <h4 class="tl-title">B.E. Computer Engineering</h4>
+                                <span class="tl-date">Graduated Aug 2018</span>
+                            </div>
+                            <ul class="tl-points">
+                                <li>Pune University, India · GPA 8.2/10.0</li>
+                                <li>Final project: data mining for student analytics</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: projects -->
+    <section class="page" id="projects">
+        <div class="page-inner">
+            <header class="page-header">
+                <p class="section-subtitle">Portfolio</p>
+                <h2 class="page-title">Projects</h2>
+            </header>
+
+            <!-- Recent projects: 2x2, thumbnail beside the text (stacked on phones) -->
+            <div class="rp-grid">
+                <article class="rp-card">
+                    <div class="project-thumb">
+                        <img src="./fpl-analytics.jpg" width="1200" height="590" alt="FPL Analytics home page: this week's recommended transfer, captain and chip plan">
+                    </div>
+                    <div>
+                        <h3 class="rp-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> FPL Analytics</h3>
+                        <p class="rp-text">Live app that plans transfers, captain and chips for any Fantasy Premier League team. A backtest fix lifted winning transfer picks from 55% to 82%.</p>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">XGBoost</span>
+                            <span class="tag">PuLP</span>
+                            <span class="tag">Streamlit</span>
                         </div>
                         <a href="https://fplanalytics.streamlit.app/?team_id=5558831" class="project-link" target="_blank" rel="noopener">View site →</a>
                     </div>
+                </article>
 
-                    <div class="project-card">
-                        <div class="project-thumb">
-                            <!-- Animated tour of the report; a still of the overview for visitors who turn off motion -->
-                            <picture>
-                                <source srcset="./sba-credit-risk.jpg" media="(prefers-reduced-motion: reduce)">
-                                <img src="./sba-dashboard-walkthrough.gif" width="1024" height="576" alt="Animated walkthrough of the Power BI report's ten pages">
-                            </picture>
-                        </div>
-                        <div class="project-header">
-                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
-                            <h4 class="project-title">SBA Lending Risk</h4>
-                        </div>
-                        <p class="project-description">
-                            Credit-risk analysis of 490,984 SBA loans ($224.8B approved). Transportation charges off 41% more often than similar loans, and a risk model using only approval-time data scores AUC 0.78 on unseen years. Ten-page Power BI report.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">Power BI</span>
-                            <span class="tech-tag">DAX</span>
-                            <span class="tech-tag">Excel</span>
+                <article class="rp-card">
+                    <div class="project-thumb">
+                        <!-- Animated tour of the report; a still of the overview for visitors who turn off motion -->
+                        <picture>
+                            <source srcset="./sba-credit-risk.jpg" media="(prefers-reduced-motion: reduce)">
+                            <img src="./sba-dashboard-walkthrough.gif" width="1024" height="576" alt="Animated walkthrough of the Power BI report's ten pages">
+                        </picture>
+                    </div>
+                    <div>
+                        <h3 class="rp-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> SBA Lending Risk</h3>
+                        <p class="rp-text">Credit risk in 490,984 SBA loans ($224.8B): transportation charges off 41% more than similar loans; an approval-time model scores AUC 0.78. Ten-page Power BI report.</p>
+                        <div class="tags">
+                            <span class="tag">SQL</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Power BI</span>
+                            <span class="tag">DAX</span>
                         </div>
                     </div>
+                </article>
 
-                    <div class="project-card">
-                        <div class="project-thumb">
-                            <img src="./amazon-retention.jpg" width="1200" height="677" alt="Tableau executive overview: headline figures, monthly spending and active accounts">
-                        </div>
-                        <div class="project-header">
-                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
-                            <h4 class="project-title">Amazon Customer Retention</h4>
-                        </div>
-                        <p class="project-description">
-                            Tests a 90-day inactivity rule on 1.74M Amazon purchase records from 5,015 shoppers. The rule flags 98.1% of accounts though most were still buying elsewhere; a targeting model reaches 88.2% precision. Seven Tableau dashboards.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">DuckDB</span>
-                            <span class="tech-tag">Tableau</span>
-                            <span class="tech-tag">scikit-learn</span>
+                <article class="rp-card">
+                    <div class="project-thumb">
+                        <img src="./amazon-retention.jpg" width="1200" height="677" alt="Tableau executive overview: headline figures, monthly spending and active accounts">
+                    </div>
+                    <div>
+                        <h3 class="rp-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Amazon Customer Retention</h3>
+                        <p class="rp-text">Tests a 90-day inactivity rule on 5,015 shoppers: it flags 98.1%, though most still buy elsewhere. A targeting model reaches 88.2% precision. Seven Tableau dashboards.</p>
+                        <div class="tags">
+                            <span class="tag">SQL</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Tableau</span>
+                            <span class="tag">scikit-learn</span>
                         </div>
                     </div>
+                </article>
 
-                    <div class="project-card">
-                        <div class="project-thumb">
-                            <img src="./boston-coffee-run.jpg" width="1200" height="750" alt="Tableau Compare chapter: share of residents within a walk of each brand">
-                        </div>
-                        <div class="project-header">
-                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span>
-                            <h4 class="project-title">Boston's Morning Coffee Run</h4>
-                        </div>
-                        <p class="project-description">
-                            Dunkin' vs Starbucks walk-up access across Boston: 52% of residents live within a 10-minute walk of a Dunkin', 22% of a Starbucks. Walking-network models pick one test site per brand. Six-chapter Tableau story.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Geospatial</span>
-                            <span class="tech-tag">OpenStreetMap</span>
-                            <span class="tech-tag">Tableau</span>
+                <article class="rp-card">
+                    <div class="project-thumb">
+                        <img src="./boston-coffee-run.jpg" width="1200" height="750" alt="Tableau Compare chapter: share of residents within a walk of each brand">
+                    </div>
+                    <div>
+                        <h3 class="rp-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg> Boston's Morning Coffee Run</h3>
+                        <p class="rp-text">Dunkin' vs Starbucks on foot: 52% of Boston residents live within a 10-minute walk of a Dunkin', 22% of a Starbucks. Walking-network models pick one test site per brand.</p>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Geospatial</span>
+                            <span class="tag">Tableau</span>
+                            <span class="tag">OpenStreetMap</span>
                         </div>
                     </div>
-                </div>
+                </article>
             </div>
 
-            <!-- AI/ML with Visualization Category -->
-            <div class="project-category">
-                <h3 class="category-title">AI/ML with Visualization</h3>
-                <div class="category-grid">
-                    <div class="project-card">
-                        <div class="project-header">
-                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></span>
-                            <h4 class="project-title">AI Voice Assistant</h4>
-                        </div>
-                        <p class="project-description">
-                            Intelligent voice assistant using NLP and speech recognition with interactive visualization dashboards for performance monitoring and user interaction analytics.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">NLP</span>
-                            <span class="tech-tag">Speech API</span>
-                            <span class="tech-tag">Visualization</span>
-                        </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
-                            <h4 class="project-title">Generative AI Assistant</h4>
-                        </div>
-                        <p class="project-description">
-                            Advanced AI system using transformer architectures with comprehensive visualization tools for model performance, training metrics, and response analysis.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Transformers</span>
-                            <span class="tech-tag">PyTorch</span>
-                            <span class="tech-tag">Deep Learning</span>
-                            <span class="tech-tag">Plotly</span>
-                        </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
-                            <h4 class="project-title">Font Classification CNN</h4>
-                        </div>
-                        <p class="project-description">
-                            Neural network for font classification with interactive visualization of CNN layers, feature maps, and classification results on TMNIST dataset.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">CNN</span>
-                            <span class="tech-tag">TensorFlow</span>
-                            <span class="tech-tag">Computer Vision</span>
-                            <span class="tech-tag">Matplotlib</span>
-                        </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
+            <!-- More projects: small tiles -->
+            <h3 class="more-label">More projects</h3>
+            <div class="more-grid">
+                <div class="more-tile">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg>
+                    <div>
+                        <h4>NYC Property Price Predictor</h4>
+                        <div class="tags"><span class="tag">XGBoost</span><span class="tag">SQL</span><span class="tag">Tableau</span></div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Data Analytics Category -->
-            <div class="project-category">
-                <h3 class="category-title">Data Analytics</h3>
-                <div class="category-grid">
-                    <div class="project-card">
-                        <div class="project-header">
-                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>
-                            <h4 class="project-title">NYC Property Price Predictor</h4>
-                        </div>
-                        <p class="project-description">
-                            XGBoost pricing model trained on 45K NYC property records with feature engineering and cross-validated tuning, reaching under 8% mean prediction error, with neighborhood-level price drivers mapped in Tableau.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">XGBoost</span>
-                            <span class="tech-tag">Tableau</span>
-                        </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
+                <div class="more-tile">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    <div>
+                        <h4>Collision Analytics Dashboard</h4>
+                        <div class="tags"><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Statistics</span></div>
                     </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span>
-                            <h4 class="project-title">Collision Analytics Dashboard</h4>
-                        </div>
-                        <p class="project-description">
-                            Comprehensive analysis of motor vehicle collisions with interactive dashboards, trend analysis, and predictive models for safety insights.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Data Analytics</span>
-                            <span class="tech-tag">Statistics</span>
-                            <span class="tech-tag">Power BI</span>
-                            <span class="tech-tag">SQL</span>
-                        </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
+                </div>
+                <div class="more-tile">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
+                    <div>
+                        <h4>CKD Early Detection</h4>
+                        <div class="tags"><span class="tag">Classification</span><span class="tag">ML</span><span class="tag">Seaborn</span></div>
                     </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <span class="project-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
-                            <h4 class="project-title">CKD Early Detection</h4>
-                        </div>
-                        <p class="project-description">
-                            Healthcare ML model for Chronic Kidney Disease detection using clinical data analytics, statistical analysis, and medical visualization dashboards.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Healthcare AI</span>
-                            <span class="tech-tag">Classification</span>
-                            <span class="tech-tag">ML</span>
-                            <span class="tech-tag">Seaborn</span>
-                        </div>
-                        <a href="#" class="project-link" onclick="return false;" style="cursor: default; color: var(--muted);">View Code → (Coming Soon)</a>
+                </div>
+                <div class="more-tile">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg>
+                    <div>
+                        <h4>AI Voice Assistant</h4>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Speech API</span></div>
+                    </div>
+                </div>
+                <div class="more-tile">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+                    <div>
+                        <h4>Generative AI Assistant</h4>
+                        <div class="tags"><span class="tag">Transformers</span><span class="tag">PyTorch</span><span class="tag">Plotly</span></div>
+                    </div>
+                </div>
+                <div class="more-tile">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                    <div>
+                        <h4>Font Classification CNN</h4>
+                        <div class="tags"><span class="tag">CNN</span><span class="tag">TensorFlow</span><span class="tag">Computer Vision</span></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section contact" id="contact">
-        <div class="section-header">
-            <p class="section-subtitle">Get In Touch</p>
-            <h2 class="section-title">LET'S CONNECT</h2>
-            <p class="section-description">
-                I'd love to hear from you! I'm always open to new opportunities. If you have any questions or feedback, please use the form below. Feel free to contact me.
-            </p>
-        </div>
-        
-        <div class="contact-form-container">
-            <form class="contact-form" onsubmit="handleFormSubmit(event)">
-                <!-- Spam trap: hidden from people, bots fill it in and Formspree drops the message -->
-                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
-                <div class="form-group">
-                    <label for="name">Name<span class="required">*</span></label>
-                    <input 
-                        type="text" 
-                        id="name" 
-                        name="name" 
-                        placeholder="Your name, your fame" 
-                        required
-                    >
+    <!-- Page 4: contact -->
+    <section class="page" id="contact">
+        <div class="page-inner">
+            <header class="page-header">
+                <p class="section-subtitle">Get In Touch</p>
+                <h2 class="page-title">Let's Connect</h2>
+            </header>
+
+            <div class="contact-grid">
+                <div>
+                    <p class="contact-intro">I'd love to hear from you, and I'm open to new opportunities. Send a message here, or reach me directly:</p>
+                    <div class="contact-links">
+                        <a href="mailto:kulkarni.adva@gmail.com" class="contact-link">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> kulkarni.adva@gmail.com
+                        </a>
+                        <a href="tel:+18573969210" class="contact-link">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +1 857-396-9210
+                        </a>
+                        <a href="https://www.linkedin.com/in/advait-kulkarni--7--/" target="_blank" rel="noopener" class="contact-link">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn Profile
+                        </a>
+                        <a href="./resume.pdf" target="_blank" download="Advait_Kulkarni_Resume.pdf" class="contact-link">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Resume (PDF)
+                        </a>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="email">Email<span class="required">*</span></label>
-                    <input 
-                        type="email" 
-                        id="email" 
-                        name="email" 
-                        placeholder="Where can I reach you back?" 
-                        required
-                    >
-                    <small class="form-note">I'll reply to this address.</small>
-                </div>
-
-                <div class="form-group">
-                    <label for="message">Message<span class="required">*</span></label>
-                    <textarea 
-                        id="message" 
-                        name="message" 
-                        placeholder="Your words, my inbox." 
-                        rows="5" 
-                        required
-                    ></textarea>
-                </div>
-
-                <div class="form-buttons">
-                    <button type="submit" class="btn btn-primary form-submit">
-                        Send Message
-                    </button>
-                    <button type="reset" class="btn btn-outline form-reset">
-                        Reset
-                    </button>
-                </div>
-                <p class="form-status" role="status" aria-live="polite"></p>
-            </form>
-
-            <!-- Alternative Contact Methods -->
-            <div class="alternative-contact">
-                <p class="alt-contact-text">Or reach me directly:</p>
-                <div class="alt-contact-links">
-                    <a href="mailto:kulkarni.adva@gmail.com" class="alt-contact-link">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> kulkarni.adva@gmail.com
-                    </a>
-                    <a href="tel:+18573969210" class="alt-contact-link">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +1 857-396-9210
-                    </a>
-                    <a href="https://www.linkedin.com/in/advait-kulkarni--7--/" target="_blank" class="alt-contact-link">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn Profile
-                    </a>
-                </div>
+                <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                    <!-- Spam trap: hidden from people, bots fill it in and Formspree drops the message -->
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Name<span class="required">*</span></label>
+                            <input type="text" id="name" name="name" placeholder="Your name, your fame" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email<span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="Where can I reach you back?" required>
+                            <small class="form-note">I'll reply to this address.</small>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message<span class="required">*</span></label>
+                        <textarea id="message" name="message" placeholder="Your words, my inbox." rows="4" required></textarea>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+                        <button type="reset" class="btn btn-outline form-reset">Reset</button>
+                    </div>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
             </div>
         </div>
     </section>
-
     </main>
 
     <!-- Footer -->
@@ -1869,11 +1246,7 @@
         // Navbar scroll effect
         window.addEventListener('scroll', () => {
             const navbar = document.querySelector('nav');
-            if (window.scrollY > 100) {
-                navbar.style.background = 'rgba(26, 26, 26, 0.98)';
-            } else {
-                navbar.style.background = 'rgba(26, 26, 26, 0.95)';
-            }
+            navbar.style.background = window.scrollY > 100 ? 'rgba(26, 26, 26, 0.98)' : 'rgba(26, 26, 26, 0.95)';
         });
 
         // Smooth scroll for navigation
@@ -1887,81 +1260,24 @@
             });
         });
 
-        // Add scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Observe cards for animations (skipped when the visitor prefers reduced motion)
+        // Cards fade in as they scroll into view (skipped when the visitor prefers reduced motion)
         if (!reduceMotion) {
-            document.querySelectorAll('.project-card, .work-item, .edu-item, .contact-item').forEach(card => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.rp-card, .more-tile, .tl-item').forEach(card => {
                 card.style.opacity = '0';
                 card.style.transform = 'translateY(20px)';
                 card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
                 observer.observe(card);
             });
         }
-
-        // Line each degree up with the job from the same period (two-column layout only).
-        // Uses offsetTop, which ignores the scroll-in animation's transforms.
-        function alignEducation() {
-            const eduItems = document.querySelectorAll('.edu-item[data-align-with]');
-            eduItems.forEach(edu => { edu.style.marginTop = ''; });
-            if (window.matchMedia('(max-width: 900px)').matches) return;
-            eduItems.forEach(edu => {
-                const work = document.getElementById(edu.dataset.alignWith);
-                if (!work) return;
-                const workMid = work.offsetTop + work.offsetHeight / 2;
-                const eduMid = edu.offsetTop + edu.offsetHeight / 2;
-                if (workMid <= eduMid) return;
-                // The new top margin collapses with the margin below the previous item,
-                // so add that margin back in to move the card by the full amount.
-                const prev = edu.previousElementSibling;
-                const prevGap = prev ? parseFloat(getComputedStyle(prev).marginBottom) : 0;
-                edu.style.marginTop = `${prevGap + workMid - eduMid}px`;
-            });
-        }
-
-        // Timeline dots functionality for split-screen timeline
-        function renderTimelineDots() {
-            alignEducation();
-            const divider = document.querySelector('.divider');
-            if (!divider || divider.offsetParent === null) return; // divider hidden (mobile)
-            
-            // Clear existing dots
-            divider.querySelectorAll('.connection-dot').forEach(d => d.remove());
-
-            // One dot per card, level with its connector line (the middle of the card).
-            // offsetTop ignores the scroll-in animation, so the dots never need recalculating on scroll.
-            document.querySelectorAll('.work-item, .edu-item').forEach(item => {
-                const dotTop = item.offsetTop + item.offsetHeight / 2 - divider.offsetTop;
-
-                const dot = document.createElement('div');
-                dot.className = 'connection-dot';
-                dot.style.top = `${dotTop}px`;
-                divider.appendChild(dot);
-            });
-        }
-
-        // Initialize timeline dots (now, and again once fonts and images settle)
-        renderTimelineDots();
-        window.addEventListener('load', () => {
-            setTimeout(renderTimelineDots, 100);
-            setTimeout(renderTimelineDots, 300);
-            setTimeout(renderTimelineDots, 600);
-        });
-
-        window.addEventListener('resize', renderTimelineDots);
 
         // Contact form: sends through Formspree (https://formspree.io) once FORMSPREE_ID is set.
         // Until then, or if sending fails, it falls back to the visitor's email app / direct email.
