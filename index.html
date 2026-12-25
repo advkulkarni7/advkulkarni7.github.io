@@ -749,12 +749,11 @@
             }
         }
 
-        /* Page 3: the four recent projects in a 2x2 grid (thumbnail beside the text), the rest as small tiles */
+        /* Page 3: the five recent projects in a 3x2 grid (thumbnail beside the text); the sixth cell lists the rest */
         .rp-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 1rem;
-            margin-bottom: 1.5rem;
         }
 
         .rp-card {
@@ -856,31 +855,42 @@
             margin-bottom: 0.6rem;
         }
 
-        .more-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.75rem;
-        }
-
-        .more-tile {
-            display: flex;
-            gap: 0.75rem;
-            align-items: flex-start;
+        .more-card {
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-            padding: 0.75rem 0.9rem;
+            border-radius: 12px;
+            padding: 1rem;
         }
 
-        .more-tile > .icon {
-            font-size: 1.2rem;
+        .more-list {
+            list-style: none;
+            display: grid;
+            gap: 0.55rem;
+        }
+
+        .more-list li {
+            display: flex;
+            gap: 0.65rem;
+            align-items: flex-start;
+        }
+
+        .more-list .icon {
+            font-size: 1.05rem;
             margin-top: 0.1rem;
         }
 
-        .more-tile h4 {
-            font-size: 0.85rem;
+        .more-list h4 {
+            font-size: 0.82rem;
             font-weight: 700;
-            margin-bottom: 0.35rem;
+            line-height: 1.3;
+        }
+
+        .more-tags {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.65rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
         /* Page 4: a short note and direct links beside the form */
@@ -1040,8 +1050,10 @@
             .contact-grid {
                 gap: 2rem;
             }
+        }
 
-            .more-grid {
+        @media (min-width: 901px) and (max-width: 1100px) {
+            .rp-grid {
                 grid-template-columns: 1fr 1fr;
             }
         }
@@ -1066,7 +1078,6 @@
 
         @media (max-width: 560px) {
             .rp-card,
-            .more-grid,
             .form-row {
                 grid-template-columns: 1fr;
             }
@@ -1084,11 +1095,8 @@
                 margin-bottom: 1rem;
             }
 
-            .rp-grid {
-                margin-bottom: 1rem;
-            }
-
-            .rp-card {
+            .rp-card,
+            .more-card {
                 padding: 0.8rem;
             }
 
@@ -1338,7 +1346,7 @@
                 <h2 class="page-title">Projects</h2>
             </header>
 
-            <!-- Recent projects: 2x2, thumbnail beside the text (stacked on phones) -->
+            <!-- Recent projects: 3x2, thumbnail beside the text (stacked on phones) -->
             <div class="rp-grid">
                 <article class="rp-card">
                     <div class="project-thumb">
@@ -1420,52 +1428,38 @@
                         </div>
                     </div>
                 </article>
-            </div>
 
-            <!-- More projects: small tiles -->
-            <h3 class="more-label">More projects</h3>
-            <div class="more-grid">
-                <div class="more-tile">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg>
-                    <div>
-                        <h4>NYC Property Price Predictor</h4>
-                        <div class="tags"><span class="tag">XGBoost</span><span class="tag">SQL</span><span class="tag">Tableau</span></div>
+                <article class="rp-card">
+                    <div class="project-thumb">
+                        <!-- Animated tour of the project page; a still of its opening for visitors who turn off motion -->
+                        <picture>
+                            <source srcset="./nyc-real-estate.jpg" media="(prefers-reduced-motion: reduce)">
+                            <img src="./nyc-real-estate-walkthrough.gif" width="720" height="450" alt="Animated walkthrough of the project page: speedups, the sales data, XGBoost and PyTorch scaling, tuning, accuracy and lessons">
+                        </picture>
                     </div>
-                </div>
-                <div class="more-tile">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
                     <div>
-                        <h4>Collision Analytics Dashboard</h4>
-                        <div class="tags"><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Statistics</span></div>
+                        <h3 class="rp-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg> NYC Real Estate at Scale</h3>
+                        <p class="rp-text">Times an ML pipeline on 1.3M NYC sales, pandas to 56 CPU cores and 4 GPUs: GPUs train the network 7.6× faster; XGBoost stalls at 4.6×. Leak-free R² 0.86 on one-family homes.</p>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">XGBoost</span>
+                            <span class="tag">HPC</span>
+                        </div>
+                        <a href="https://advkulkarni7.github.io/nyc-real-estate-hpc/" class="project-link" target="_blank" rel="noopener">View site →</a>
                     </div>
-                </div>
-                <div class="more-tile">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
-                    <div>
-                        <h4>CKD Early Detection</h4>
-                        <div class="tags"><span class="tag">Classification</span><span class="tag">ML</span><span class="tag">Seaborn</span></div>
-                    </div>
-                </div>
-                <div class="more-tile">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg>
-                    <div>
-                        <h4>AI Voice Assistant</h4>
-                        <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Speech API</span></div>
-                    </div>
-                </div>
-                <div class="more-tile">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
-                    <div>
-                        <h4>Generative AI Assistant</h4>
-                        <div class="tags"><span class="tag">Transformers</span><span class="tag">PyTorch</span><span class="tag">Plotly</span></div>
-                    </div>
-                </div>
-                <div class="more-tile">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
-                    <div>
-                        <h4>Font Classification CNN</h4>
-                        <div class="tags"><span class="tag">CNN</span><span class="tag">TensorFlow</span><span class="tag">Computer Vision</span></div>
-                    </div>
+                </article>
+
+                <!-- Sixth cell: the older projects, listed compactly -->
+                <div class="more-card">
+                    <h3 class="more-label">More projects</h3>
+                    <ul class="more-list">
+                        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><div><h4>Collision Analytics Dashboard</h4><p class="more-tags">Power BI · SQL · Statistics</p></div></li>
+                        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg><div><h4>CKD Early Detection</h4><p class="more-tags">Classification · ML · Seaborn</p></div></li>
+                        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg><div><h4>AI Voice Assistant</h4><p class="more-tags">Python · NLP · Speech API</p></div></li>
+                        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><h4>Generative AI Assistant</h4><p class="more-tags">Transformers · PyTorch · Plotly</p></div></li>
+                        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg><div><h4>Font Classification CNN</h4><p class="more-tags">CNN · TensorFlow · Computer Vision</p></div></li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -1586,7 +1580,7 @@
                 });
             }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-            document.querySelectorAll('.rp-card, .more-tile, .work-item, .edu-item').forEach(card => {
+            document.querySelectorAll('.rp-card, .more-card, .work-item, .edu-item').forEach(card => {
                 card.style.opacity = '0';
                 card.style.transform = 'translateY(20px)';
                 card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
