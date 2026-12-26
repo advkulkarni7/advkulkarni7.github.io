@@ -818,15 +818,29 @@
 
         a.thumb-pill {
             background: var(--primary);
-            border-color: var(--primary);
+            border-color: rgba(0, 0, 0, 0.35);
             color: var(--accent);
             font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
             transition: transform 0.2s ease;
         }
 
         a.thumb-pill:hover,
         a.thumb-pill:focus-visible {
             transform: translateY(-2px);
+        }
+
+        /* Two buttons on one tile sit side by side */
+        .thumb-pills {
+            position: absolute;
+            left: 0.6rem;
+            bottom: 0.55rem;
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .thumb-pills .thumb-pill {
+            position: static;
         }
 
         .rp-body {
@@ -1444,7 +1458,7 @@
                             <source srcset="./sba-credit-risk.jpg" media="(prefers-reduced-motion: reduce)">
                             <img src="./sba-dashboard-walkthrough.gif" width="1024" height="576" alt="Animated walkthrough of the Power BI report's ten pages">
                         </picture>
-                        <span class="thumb-pill">10-page Power BI report</span>
+                        <a href="https://advkulkarni7.github.io/sba-credit-risk-analysis/" class="thumb-pill" target="_blank" rel="noopener">View site ↗</a>
                     </div>
                     <div class="rp-body">
                         <h3 class="rp-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> SBA Lending Risk</h3>
@@ -1470,7 +1484,10 @@
                             <source srcset="./amazon-retention.jpg" media="(prefers-reduced-motion: reduce)">
                             <img src="./amazon-walkthrough.gif" width="720" height="450" alt="Animated walkthrough of the seven Tableau dashboards: overview, retention, churn, seasonality, segments, targeting and methodology">
                         </picture>
-                        <span class="thumb-pill">7 Tableau dashboards</span>
+                        <div class="thumb-pills">
+                            <a href="https://advkulkarni7.github.io/amazon-customer-retention-analytics/" class="thumb-pill" target="_blank" rel="noopener">View site ↗</a>
+                            <a href="https://public.tableau.com/app/profile/advait.kulkarni1696/viz/AmazonCustomerRetentionAnalytics/ExecutiveOverview" class="thumb-pill" target="_blank" rel="noopener">Tableau ↗</a>
+                        </div>
                     </div>
                     <div class="rp-body">
                         <h3 class="rp-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Amazon Customer Retention</h3>
@@ -1496,7 +1513,10 @@
                             <source srcset="./boston-coffee-run.jpg" media="(prefers-reduced-motion: reduce)">
                             <img src="./coffee-run-walkthrough.gif" width="720" height="450" alt="Animated walkthrough of the Tableau story: decide, compare, commute, predict, expand and verify">
                         </picture>
-                        <span class="thumb-pill">6-chapter Tableau story</span>
+                        <div class="thumb-pills">
+                            <a href="https://advkulkarni7.github.io/starbucks-vs-dunkin-boston/" class="thumb-pill" target="_blank" rel="noopener">View site ↗</a>
+                            <a href="https://public.tableau.com/app/profile/advait.kulkarni1696/viz/BostonsMorningCoffeeRunDunkinvsStarbucks/BostonsMorningCoffeeRun" class="thumb-pill" target="_blank" rel="noopener">Tableau ↗</a>
+                        </div>
                     </div>
                     <div class="rp-body">
                         <h3 class="rp-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg> Boston's Morning Coffee Run</h3>
