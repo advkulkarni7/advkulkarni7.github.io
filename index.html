@@ -631,7 +631,7 @@
         .edu-item::before {
             content: '';
             position: absolute;
-            top: 50%;
+            top: var(--join, 50%); /* set by alignEducation() for cards joined at their date */
             left: calc(-1 * (1rem + 40px));
             width: calc(1rem + 40px);
             height: 2px;
@@ -700,12 +700,14 @@
             z-index: 3;
         }
 
-        /* The bachelor's card fades out at the bottom, with room below so the fade trails off inside the frame */
+        /* The bachelor's card runs down to the base of the frame and fades into shadow, so it shows no start */
         .edu-item.fade-out {
+            --fade: max(calc(var(--s) * 2.5), 30px); /* extra length below the text */
             opacity: 0.8;
             border-bottom: none;
             border-radius: 12px 12px 0 0;
-            margin-bottom: calc(var(--s) * 1.5);
+            padding-bottom: calc(var(--s) * 0.9 + var(--fade));
+            margin-bottom: calc(var(--s) * -1); /* cancels the frame's padding, so the card meets its base */
             overflow: visible;
         }
 
@@ -715,18 +717,14 @@
             bottom: 0;
             left: -2px;
             right: -2px;
-            height: 60%;
+            height: calc(var(--fade) + var(--s) * 0.9 + 1.6rem);
             background: linear-gradient(to bottom,
-                transparent 0%,
-                transparent 20%,
-                rgba(26, 26, 26, 0.02) 30%,
-                rgba(26, 26, 26, 0.05) 40%,
-                rgba(26, 26, 26, 0.10) 50%,
-                rgba(26, 26, 26, 0.18) 60%,
-                rgba(26, 26, 26, 0.28) 70%,
-                rgba(26, 26, 26, 0.40) 80%,
-                rgba(26, 26, 26, 0.55) 90%,
-                rgba(26, 26, 26, 0.72) 100%
+                rgba(26, 26, 26, 0) 0%,
+                rgba(26, 26, 26, 0.08) 20%,
+                rgba(26, 26, 26, 0.28) 40%,
+                rgba(26, 26, 26, 0.58) 60%,
+                rgba(26, 26, 26, 0.85) 80%,
+                rgb(26, 26, 26) 100%
             );
             pointer-events: none;
             z-index: 2;
@@ -763,6 +761,10 @@
 
             .split-timeline-card {
                 padding: 1rem;
+            }
+
+            .edu-item.fade-out {
+                margin-bottom: -1rem;
             }
         }
 
@@ -1427,8 +1429,8 @@
                             </div>
                         </div>
 
-                        <!-- Bachelor's: lined up with Tribbianis by alignEducation() -->
-                        <div class="edu-item fade-out" data-align-with="work-tribbianis">
+                        <!-- Bachelor's: joined to Tribbianis at its graduation date, so the card starts below the job that followed it -->
+                        <div class="edu-item fade-out" data-align-with="work-tribbianis" data-join="date">
                             <div class="item-date">Graduated Aug 2018</div>
                             <div class="item-title">B.E. Computer Engineering</div>
                             <div class="item-company">Pune University, India</div>
@@ -1787,27 +1789,36 @@
             });
         }
 
+        // How far down a card its connector sits: the middle, or its date line with data-join="date"
+        function joinOffset(item) {
+            const date = item.dataset.join === 'date' && item.querySelector('.item-date');
+            return date ? item.clientTop + date.offsetTop + date.offsetHeight / 2 : item.offsetHeight / 2;
+        }
+
         // Line each degree up with the job from the same period (two-column layout only).
         // Uses offsetTop, which ignores the scroll-in animation's transforms.
         function alignEducation() {
             const eduItems = document.querySelectorAll('.edu-item[data-align-with]');
-            eduItems.forEach(edu => { edu.style.marginTop = ''; });
+            eduItems.forEach(edu => {
+                edu.style.marginTop = '';
+                if (edu.dataset.join) edu.style.setProperty('--join', `${joinOffset(edu) - edu.clientTop}px`);
+            });
             if (window.matchMedia('(max-width: 900px)').matches) return;
             eduItems.forEach(edu => {
                 const work = document.getElementById(edu.dataset.alignWith);
                 if (!work) return;
                 const workMid = work.offsetTop + work.offsetHeight / 2;
-                const eduMid = edu.offsetTop + edu.offsetHeight / 2;
-                if (workMid <= eduMid) return;
+                const eduJoin = edu.offsetTop + joinOffset(edu);
+                if (workMid <= eduJoin) return;
                 // The new top margin collapses with the margin below the previous item,
                 // so add that margin back in to move the card by the full amount.
                 const prev = edu.previousElementSibling;
                 const prevGap = prev ? parseFloat(getComputedStyle(prev).marginBottom) : 0;
-                edu.style.marginTop = `${prevGap + workMid - eduMid}px`;
+                edu.style.marginTop = `${prevGap + workMid - eduJoin}px`;
             });
         }
 
-        // One dot on the center line per card, level with its connector (the middle of the card)
+        // One dot on the center line per card, level with its connector
         function renderTimelineDots() {
             alignEducation();
             const divider = document.querySelector('.divider');
@@ -1816,7 +1827,7 @@
             document.querySelectorAll('.work-item, .edu-item').forEach(item => {
                 const dot = document.createElement('div');
                 dot.className = 'connection-dot';
-                dot.style.top = `${item.offsetTop + item.offsetHeight / 2 - divider.offsetTop}px`;
+                dot.style.top = `${item.offsetTop + joinOffset(item) - divider.offsetTop}px`;
                 divider.appendChild(dot);
             });
         }
