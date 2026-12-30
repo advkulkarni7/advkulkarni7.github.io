@@ -1182,6 +1182,17 @@
             border-color: rgba(255, 255, 255, 0.35);
         }
 
+        /* The resume buttons are switched off for now: they look the same, but a click does nothing */
+        .resume-off {
+            pointer-events: none;
+            line-height: inherit;
+        }
+
+        .contact-link.resume-off {
+            background: none;
+            font-family: inherit;
+        }
+
         .contact-form {
             background: rgba(255, 255, 255, 0.03);
             border: 2px solid var(--secondary);
@@ -1404,7 +1415,7 @@
                     </p>
                 </div>
                 <div class="intro-actions">
-                    <a href="./resume.pdf" class="btn btn-primary" target="_blank" download="Advait_Kulkarni_Resume.pdf">My resume ↓</a>
+                    <button type="button" class="btn btn-primary resume-off" disabled>My resume</button>
                     <a href="#contact" class="btn btn-outline">Say Hi! →</a>
                     <a href="https://www.linkedin.com/in/advait-kulkarni--7--/" class="btn btn-outline" target="_blank" rel="noopener">Connect ↗</a>
                 </div>
@@ -1829,9 +1840,9 @@
                         <a href="https://www.linkedin.com/in/advait-kulkarni--7--/" target="_blank" rel="noopener" class="contact-link">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn Profile
                         </a>
-                        <a href="./resume.pdf" target="_blank" download="Advait_Kulkarni_Resume.pdf" class="contact-link">
-                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Resume (PDF)
-                        </a>
+                        <button type="button" class="contact-link resume-off" disabled>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Resume
+                        </button>
                     </div>
                 </div>
 
